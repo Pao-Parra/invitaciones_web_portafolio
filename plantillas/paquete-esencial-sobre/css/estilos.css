@@ -1,0 +1,558 @@
+/* =====================================================================
+   NUBPY · Plantilla Esencial "Sobre"
+   Para cambiar los colores de toda la invitación, cambia solo :root
+   ===================================================================== */
+:root {
+  --color-fondo: #e6ebe4;        /* verde salvia de fondo */
+  --color-texto: #1f3a2e;        /* tinta verde botella */
+  --color-suave: #5b7062;        /* textos secundarios */
+  --color-acento: #7a1f2b;       /* rojo vino de botones y links */
+  --fuente-titulo: 'Pinyon Script', cursive;
+  --fuente-texto: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* =====================================================================
+   🎨 ESTILO DE LA HOJA, EL SOBRE Y EL SELLO  ← aquí juegas con todo
+   ---------------------------------------------------------------------
+   Cada uno tiene las mismas perillas:
+     -color    → el color base
+     -textura  → una imagen de assets/texturas/   (o  none  = color liso)
+     -tamano   → qué tan grande se ve la textura
+                 (512px = mosaico normal · 100% auto = imagen grande a lo ancho)
+     -velo     → una capa del mismo color encima de la textura:
+                 0% = textura fuerte · 50% = suave · 100% = ya no se ve
+
+   La textura se "imprime" sobre el color: las partes claras de la imagen
+   dejan ver el color y las oscuras lo oscurecen. Por eso cualquier textura
+   funciona con cualquier color.
+
+   Texturas incluidas en assets/texturas/:
+     papel-algodon.jpg   → papel fino, casi liso (hoja)
+     papel-lino.jpg      → tejido de lino (hoja o sobre)
+     papel-kraft.jpg     → papel con fibritas (sobre rústico)
+     relieve-damasco.jpg → relieve floral grande (hoja; usa tamano 100% auto)
+     encaje.jpg          → encaje oscuro (sobre; usa velo 45% y tamano cover)
+     lacre.jpg           → cera derretida (sello)
+   ¿Una textura nueva? Guárdala en assets/texturas/ y cambia el nombre aquí.
+   ===================================================================== */
+:root {
+  /* ---- LA HOJA (la carta y la hojita que sale del sobre) ---- */
+  --hoja-color: #fbfaf7;
+  --hoja-textura: url("../assets/texturas/papel-algodon.jpg");
+  --hoja-tamano: 512px;
+  --hoja-velo: 0%;
+
+  /* ---- EL SOBRE (las solapas salen solas un poquito más claras) ---- */
+  --sobre-color: #2b4444;
+  --sobre-textura: url("../assets/texturas/papel-lino.jpg");
+  --sobre-tamano: 512px;
+  --sobre-velo: 0%;
+  --sobre-dobleces: 0.28;        /* sombra en los dobleces: 0 = plano · 0.5 = muy marcado */
+
+  /* ---- EL SELLO DE LACRE ---- */
+  --sello-color: #7a1f2b;
+  --sello-textura: url("../assets/texturas/lacre.jpg");
+  --sello-velo: 0%;
+  --sello-letras: color-mix(in srgb, var(--sello-color), white 45%);   /* o un color: #d8b56a = dorado */
+  --sello-foto: none;
+      /* ↑ una FOTO de un sello ya hecho (PNG sin fondo) en assets/texturas/.
+           Si pones una, reemplaza al sello dibujado de arriba (color, textura y letras ya no se usan).
+           none = usar el sello dibujado */
+
+  /* (no tocar) nombres que usa el resto de la página */
+  --color-papel: var(--hoja-color);
+  --color-sobre: var(--sobre-color);
+}
+
+/* (no tocar) capa de velo calculada con las perillas de arriba */
+:root { --velo-hoja: color-mix(in srgb, var(--hoja-color) var(--hoja-velo), transparent); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 1.2rem;            /* Cormorant se ve chica, por eso la subimos */
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mientras el sobre está cerrado, no se puede hacer scroll */
+body.bloqueado { overflow: hidden; }
+
+img { display: block; max-width: 100%; }
+
+a { color: var(--color-acento); }
+
+/* =====================================================================
+   0. EL SOBRE
+   ===================================================================== */
+.intro { display: none; }
+
+.js .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: var(--color-fondo);
+  transition: opacity 0.7s ease 1.9s, visibility 0s linear 2.6s;
+}
+
+.sobre {
+  position: relative;
+  width: min(88vw, 30rem);
+  aspect-ratio: 3 / 2;
+  perspective: 1200px;
+}
+
+.sobre-fondo,
+.sobre-bolsillo,
+.sobre-solapa {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+/* Todas las piezas usan la misma receta: velo + sombra del doblez + textura + color.
+   Cada pieza solo cambia su tono (--pieza) y dónde va su sombra (--doblez). */
+.sobre-fondo,
+.sobre-bolsillo,
+.sobre-solapa,
+.sobre::after {
+  --velo-pieza: color-mix(in srgb, var(--pieza) var(--sobre-velo), transparent);
+  background:
+    linear-gradient(var(--velo-pieza), var(--velo-pieza)),
+    var(--doblez, linear-gradient(transparent, transparent)),
+    var(--sobre-textura) 0 0 / var(--sobre-tamano),
+    var(--pieza);
+  background-blend-mode: normal, normal, multiply;
+}
+
+.sobre-fondo {
+  --pieza: var(--sobre-color);
+  --doblez: linear-gradient(to bottom, rgba(0, 0, 0, var(--sobre-dobleces)), transparent 45%);
+  box-shadow: 0 30px 50px -25px rgba(31, 58, 46, 0.55);
+}
+
+/* La carta que vive adentro del sobre */
+.sobre-carta {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 88%;
+  background:
+    linear-gradient(var(--velo-hoja), var(--velo-hoja)),
+    var(--hoja-textura) 0 0 / var(--hoja-tamano),
+    var(--hoja-color);
+  background-blend-mode: normal, multiply;
+  border-radius: 3px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8%;
+  z-index: 1;
+  transition: transform 0.8s cubic-bezier(.3, .7, .3, 1) 1s;
+}
+.sobre-carta-nombres {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.6rem, 7vw, 2.6rem);
+  color: var(--color-texto);
+}
+
+/* El frente del sobre: un rectángulo con un "pico" recortado arriba */
+.sobre::after {               /* la solapa de abajo, para que se vea como sobre real */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 6px;
+  --pieza: color-mix(in srgb, var(--sobre-color), white 13%);
+  --doblez: linear-gradient(to top, transparent 35%, rgba(0, 0, 0, calc(var(--sobre-dobleces) * 1.1)));
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+}
+
+.sobre-bolsillo {
+  --pieza: color-mix(in srgb, var(--sobre-color), white 9%);
+  --doblez: linear-gradient(to bottom, rgba(0, 0, 0, var(--sobre-dobleces)), transparent 55%);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+}
+
+/* La solapa (el triángulo de arriba) que gira al abrir */
+.sobre-solapa {
+  --pieza: color-mix(in srgb, var(--sobre-color), white 17%);
+  --doblez: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), transparent 40%, rgba(0, 0, 0, calc(var(--sobre-dobleces) * 0.6)));
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top center;
+  z-index: 3;
+  transition: transform 0.7s ease-in-out 0.35s, z-index 0s linear 0.7s;
+}
+
+/* El sello de lacre */
+.sello {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  z-index: 4;
+  width: clamp(4.25rem, 18vw, 5.5rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 47% 53% 51% 49% / 52% 47% 53% 48%;   /* un poquito chueco, como cera real */
+  cursor: pointer;
+  color: var(--sello-letras);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.4rem, 6vw, 1.9rem);
+  --velo-sello: color-mix(in srgb, var(--sello-color) var(--sello-velo), transparent);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.32), transparent 42%),   /* brillo de luz */
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.3) 100%),      /* orilla más oscura */
+    linear-gradient(var(--velo-sello), var(--velo-sello)),
+    var(--sello-textura) center / cover,
+    var(--sello-color);
+  background-blend-mode: normal, normal, normal, multiply;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.25),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.35),
+    0 0 0 4px color-mix(in srgb, var(--sello-color), black 22%),
+    0 0 0 7px color-mix(in srgb, var(--sello-color) 35%, transparent),
+    0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  animation: latido 2.4s ease-in-out infinite;
+}
+.sello span {
+  display: grid;
+  place-items: center;
+  width: 78%;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--sello-color), black 25%);
+  box-shadow:                                   /* el anillo se ve hundido en la cera */
+    inset 0 2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.22);
+  text-shadow:                                  /* letras grabadas */
+    0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+  line-height: 1;
+}
+.sello i { font-style: normal; font-size: 0.7em; }
+
+/* Sello con foto (se activa solo cuando --sello-foto tiene una imagen) */
+.sello.sello-foto {
+  width: clamp(5.5rem, 24vw, 7rem);
+  border-radius: 50%;
+  background: var(--sello-foto) center / contain no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+.sello.sello-foto span { visibility: hidden; }
+.sello:focus-visible { outline: 3px solid var(--color-papel); outline-offset: 6px; }
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+.intro-ayuda {
+  font-style: italic;
+  color: var(--color-suave);
+  transition: opacity 0.3s;
+}
+
+/* ---- Lo que pasa al abrir (JS le pone la clase .abierto) ---- */
+.intro.abierto .sello        { animation: none; transform: scale(0.4); opacity: 0; }
+.intro.abierto .intro-ayuda  { opacity: 0; }
+.intro.abierto .sobre-solapa { transform: rotateX(180deg); z-index: 0; }
+.intro.abierto .sobre-carta  { transform: translateY(-55%); }
+.intro.abierto               { opacity: 0; visibility: hidden; }
+
+/* =====================================================================
+   LA CARTA (contenido)
+   ===================================================================== */
+.carta {
+  width: 100%;
+  overflow-x: clip;              /* nada se sale de la hoja hacia los lados */
+  max-width: 40rem;
+  margin: 0 auto;
+  background:
+    linear-gradient(var(--velo-hoja), var(--velo-hoja)),
+    var(--hoja-textura) center top / var(--hoja-tamano),
+    var(--hoja-color);
+  background-blend-mode: normal, multiply;
+  padding: 0 1.5rem;
+}
+
+.encabezado {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 3rem 0;
+}
+
+.encabezado-intro,
+.encabezado-texto {
+  font-style: italic;
+  color: var(--color-suave);
+  max-width: 22rem;
+}
+
+.nombres {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(3.75rem, 17vw, 6.5rem);
+  line-height: 1.05;
+  outline: none;
+}
+.nombres span {
+  display: block;
+  font-size: 0.5em;
+  color: var(--color-acento);
+}
+
+.fecha-letra {
+  font-size: clamp(1.35rem, 5vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cuenta {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-texto) 20%, transparent);
+  color: var(--color-suave);
+  max-width: 20rem;
+}
+.cuenta b {
+  font-weight: 600;
+  color: var(--color-texto);
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- Bloques ---------- */
+.bloque {
+  padding: 3.5rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-texto) 15%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.bloque-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 3.2rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* ---------- Itinerario: línea de tiempo ---------- */
+.itinerario {
+  list-style: none;
+  width: 100%;
+  max-width: 26rem;
+  position: relative;
+}
+.itinerario::before {           /* la línea vertical */
+  content: '';
+  position: absolute;
+  left: 4.1rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-texto) 30%, transparent);
+}
+.itinerario li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 1.4rem;
+  padding-bottom: 1.6rem;
+  position: relative;
+}
+.itinerario li::before {         /* el puntito de cada hora */
+  content: '';
+  position: absolute;
+  left: calc(4.1rem - 4px);
+  top: 0.6rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-papel);
+  border: 1px solid var(--color-acento);
+}
+.itinerario time {
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+.itinerario h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.4; }
+.itinerario p { color: var(--color-suave); font-size: 1.05rem; line-height: 1.5; }
+.itinerario a { font-size: 1rem; }
+
+/* ---------- Calendario ---------- */
+.calendario {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.calendario p { font-style: italic; color: var(--color-suave); }
+.calendario-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+
+/* ---------- Fotos en abanico ---------- */
+.fotos {
+  display: grid;
+  width: min(70vw, 20rem);
+  aspect-ratio: 4 / 5;
+  margin: 1rem 0;
+}
+.foto {
+  grid-area: 1 / 1;            /* todas en la misma celda = una encima de otra */
+  border: 0;
+  padding: 0.6rem 0.6rem 2.2rem;
+  background: #fff;
+  box-shadow: 0 10px 25px -10px rgba(31, 58, 46, 0.45);
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(.3, .7, .3, 1);
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto:nth-last-child(1) { transform: rotate(-3deg); }
+.foto:nth-last-child(2) { transform: rotate(5deg) translate(6%, 2%); }
+.foto:nth-last-child(3) { transform: rotate(-9deg) translate(-7%, 3%); }
+.foto:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 4px; }
+.foto.saliendo { transform: translateX(-120%) rotate(-20deg) !important; }
+
+.fotos-ayuda { font-style: italic; color: var(--color-suave); font-size: 1rem; }
+
+/* ---------- Detalles ---------- */
+.detalles { text-align: center; }
+.detalles > div { max-width: 28rem; display: grid; gap: 0.5rem; }
+
+/* ---------- Mapa ---------- */
+.mapa { width: 100%; }
+.mapa iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-fondo);
+}
+
+/* ---------- Tarjeta de respuesta ---------- */
+.tarjeta-respuesta {
+  width: 100%;
+  max-width: 32rem;
+  padding: 2.25rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-texto) 25%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--color-texto) 25%, transparent);
+  outline-offset: -8px;          /* doble filo, como las tarjetas impresas */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+.tarjeta-respuesta-fecha { font-style: italic; color: var(--color-suave); }
+.tarjeta-respuesta .rsvp { --rsvp-fondo-campo: #fff; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  background: var(--color-acento);
+  color: #fff;
+  font-family: var(--fuente-texto);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--color-acento);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.boton-borde { background: transparent; color: var(--color-acento); }
+.boton:focus-visible { outline: 2px solid var(--color-texto); outline-offset: 3px; }
+
+.boton-musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-sobre);
+  color: var(--color-papel);
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 3rem 0 4rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-texto) 15%, transparent);
+}
+.pie-firma { font-family: var(--fuente-titulo); font-size: 2.4rem; }
+.pie-marca { font-size: 0.9rem; color: var(--color-suave); }
+
+/* =====================================================================
+   PANTALLAS GRANDES: la carta flota sobre el fondo, como hoja real
+   ===================================================================== */
+@media (min-width: 720px) {
+  body { padding: 3rem 1rem; }
+  .carta {
+    padding: 0 4rem;
+    box-shadow: 0 25px 60px -30px rgba(31, 58, 46, 0.45);
+  }
+  .encabezado { min-height: 85vh; }
+  .detalles {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+  .detalles > div { flex: 1; }
+  .tarjeta-respuesta { padding: 3rem 2.5rem; }
+}
+
+/* ---------- Mesa de regalos (botones) ---------- */
+.regalo-tienda {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.regalo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+.regalo-botones .boton { padding: 0.55rem 1.2rem; font-size: 1rem; }
+
+/* Si la persona pidió menos movimiento en su celular, quitamos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  html { scroll-behavior: auto; }
+}

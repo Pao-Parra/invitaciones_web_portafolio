@@ -1,0 +1,531 @@
+:root {
+  --color-fondo: #576f42;
+  --color-fondo-alterno: rgb(67, 85, 51);
+  --color-texto: white;
+  --color-acento: rgb(252, 250, 245);
+  --color-botones:rgb(200, 203, 158);
+  --fuente-titulo: 'Great Vibes', cursive; 
+  --fuente-texto: 'Montserrat', sans-serif;  
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+ 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
+
+  /* Fondo con imagen */
+  background-image:linear-gradient(0deg, var(--color-fondo-alterno) 0%, transparent 20%), url('../assets/imagenes/fondoPortadaa.jpg');
+  background-color: #393e26;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+   
+}
+
+.portada-etiqueta,
+.portada-fecha {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 300;
+  font-size: 0.9rem;
+}
+
+.portada-nombres {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 400;
+  
+ 
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 4rem 1.5rem;
+}
+
+.seccion-alterna {
+  /* Arriba el color alterno y, en el último tramo, se va difuminando
+     hacia el color de la sección que sigue (--color-fondo) */
+  background: linear-gradient(180deg,
+    var(--color-fondo-alterno) 0%,
+    var(--color-fondo-alterno) 75%,   /* ← dónde EMPIEZA el difuminado */
+    var(--color-fondo) 100%);
+}
+.seccion-subtitulo.revelar {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  font-weight: 400;
+   color: var(--color-acento);
+ 
+}
+
+.seccion-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(4rem, 7vw, 3rem);
+  font-weight: 400;
+  color: var(--color-acento);
+}
+
+.seccion-destacado {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Cuenta regresiva ---------- */
+.cuenta-regresiva {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.cuenta-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.25rem;
+  border: 1px solid var(--color-acento);
+  border-radius: 0.5rem;
+}
+
+.cuenta-bloque span {
+  font-size: clamp(1.5rem, 7vw, 2.25rem);
+  font-weight: 600;
+}
+
+.cuenta-bloque small {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.65rem;
+}
+
+/* ---------- Carrusel con fondo (estilo galería) ---------- */
+.galeria-pro {
+  /* ← Aquí cambias la imagen de fondo de esta sección */
+  --fondo-galeria: url('../assets/imagenes/fondoPortada.jpg');
+  /* ← Color de la "sombra" que oscurece el fondo para que se lean las letras */
+  --sombra-galeria: 30, 40, 23;   /* verde muy oscuro de tu paleta (antes era casi negro) */
+  /* ← Qué tan largo es el difuminado arriba y abajo (más % = más suave).
+       Va en curva: empieza a aclararse muy despacio, por eso no se ve "la línea". */
+  --difuminado: 24%;
+
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  min-height: 90vh;
+  min-height: 90svh;
+  padding: 4rem 1.5rem 3rem;
+  overflow: hidden;
+  background:
+    /* Difuminado ARRIBA: del color de la sección de arriba (ubicación) a transparente */
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--color-fondo) 100%, transparent) calc(var(--difuminado) * 0.000),
+      color-mix(in srgb, var(--color-fondo) 74%, transparent) calc(var(--difuminado) * 0.190),
+      color-mix(in srgb, var(--color-fondo) 54%, transparent) calc(var(--difuminado) * 0.340),
+      color-mix(in srgb, var(--color-fondo) 38%, transparent) calc(var(--difuminado) * 0.470),
+      color-mix(in srgb, var(--color-fondo) 28%, transparent) calc(var(--difuminado) * 0.565),
+      color-mix(in srgb, var(--color-fondo) 19%, transparent) calc(var(--difuminado) * 0.650),
+      color-mix(in srgb, var(--color-fondo) 13%, transparent) calc(var(--difuminado) * 0.730),
+      color-mix(in srgb, var(--color-fondo) 8%, transparent) calc(var(--difuminado) * 0.800),
+      color-mix(in srgb, var(--color-fondo) 4%, transparent) calc(var(--difuminado) * 0.860),
+      color-mix(in srgb, var(--color-fondo) 2%, transparent) calc(var(--difuminado) * 0.910),
+      color-mix(in srgb, var(--color-fondo) 1%, transparent) calc(var(--difuminado) * 0.950),
+      transparent var(--difuminado)),
+    /* Difuminado ABAJO: del color de la sección de abajo (confirmación) a transparente */
+    linear-gradient(0deg,
+      color-mix(in srgb, var(--color-fondo-alterno) 100%, transparent) calc(var(--difuminado) * 0.000),
+      color-mix(in srgb, var(--color-fondo-alterno) 74%, transparent) calc(var(--difuminado) * 0.190),
+      color-mix(in srgb, var(--color-fondo-alterno) 54%, transparent) calc(var(--difuminado) * 0.340),
+      color-mix(in srgb, var(--color-fondo-alterno) 38%, transparent) calc(var(--difuminado) * 0.470),
+      color-mix(in srgb, var(--color-fondo-alterno) 28%, transparent) calc(var(--difuminado) * 0.565),
+      color-mix(in srgb, var(--color-fondo-alterno) 19%, transparent) calc(var(--difuminado) * 0.650),
+      color-mix(in srgb, var(--color-fondo-alterno) 13%, transparent) calc(var(--difuminado) * 0.730),
+      color-mix(in srgb, var(--color-fondo-alterno) 8%, transparent) calc(var(--difuminado) * 0.800),
+      color-mix(in srgb, var(--color-fondo-alterno) 4%, transparent) calc(var(--difuminado) * 0.860),
+      color-mix(in srgb, var(--color-fondo-alterno) 2%, transparent) calc(var(--difuminado) * 0.910),
+      color-mix(in srgb, var(--color-fondo-alterno) 1%, transparent) calc(var(--difuminado) * 0.950),
+      transparent var(--difuminado)),
+    linear-gradient(90deg, rgba(var(--sombra-galeria), 0.8) 0%, rgba(var(--sombra-galeria), 0.5) 50%, rgba(var(--sombra-galeria), 0.3) 100%),
+    /* tinte verde suave sobre la foto, para que combine con toda la invitación */
+    linear-gradient(color-mix(in srgb, var(--color-fondo) 30%, transparent), color-mix(in srgb, var(--color-fondo) 30%, transparent)),
+    var(--fondo-galeria) center / cover no-repeat,
+    var(--color-fondo-alterno);
+}
+
+.galeria-pro-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  max-width: 26rem;
+}
+
+.galeria-pro-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  line-height: 1;
+  color: var(--color-acento);
+}
+
+.galeria-pro-texto p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+/* Las fotos */
+.carrusel {
+  --swiper-pagination-color: #fff;
+  --swiper-pagination-bullet-inactive-color: #fff;
+  --swiper-pagination-bullet-inactive-opacity: 0.45;
+  width: 100%;
+  min-width: 0;            /* para que no se salga de la pantalla */
+  padding: 1rem 0 2.75rem;  /* espacio para la sombra y los puntitos */
+}
+
+.carrusel .swiper-slide {
+  width: min(64vw, 300px);  /* ← ancho de cada foto */
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 3px solid transparent;
+  opacity: 0.7;
+  /* las fotos que NO están al frente se ven más chicas, pegadas abajo */
+  transform: scale(0.8);
+  transform-origin: left bottom;
+  transition: transform 0.6s ease, opacity 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* La foto que está al frente */
+.carrusel .swiper-slide-active {
+  transform: scale(1);
+  opacity: 1;
+  border-color: #fff;
+  box-shadow: 0 25px 45px -20px rgba(0, 0, 0, 0.7);
+}
+
+.carrusel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;      /* ← forma de la foto (3 de ancho x 4 de alto) */
+  object-fit: cover;
+}
+
+/* El puntito activo se hace alargado */
+.carrusel .swiper-pagination-bullet {
+  transition: width 0.3s ease;
+}
+.carrusel .swiper-pagination-bullet-active {
+  width: 1.4rem;
+  border-radius: 999px;
+}
+
+/* ---------- Mapa y formulario ---------- */
+.mapa,
+.formulario {
+  width: 100%;
+  max-width: 600px;
+}
+
+.mapa iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.formulario iframe {
+  width: 100%;
+  height: 700px;
+  border: 0;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  background: var(--color-botones);
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.boton-musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-botones);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 768px) {
+  .seccion {
+    padding: 6rem 2rem;
+  }
+
+  .galeria-pro {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 3rem;
+    padding: 5rem 0 4rem max(2rem, calc((100% - 1100px) / 2));
+  }
+
+  .mapa iframe {
+    height: 380px;
+  }
+
+  
+}
+
+/* ---------- Formulario de confirmación ----------
+   El texto de esta invitación es blanco y el fondo es claro,
+   así que al formulario le damos letras oscuras para que se lea. */
+.rsvp,
+.rsvp-pase,
+.rsvp-gracias {
+  color: #e8f7b1;
+}
+
+
+/* ---------- Vestimenta y mesa de regalos ---------- */
+.detalles {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2.25rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-acento) 5%, transparent);
+}
+
+.detalle-icono {
+  width: 3rem;
+  color: var(--color-acento);
+}
+.detalle-icono svg { display: block; width: 100%; }
+
+.detalle-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.detalle-etiqueta {
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.detalle p { max-width: 26rem; }
+
+/* Circulitos de colores sugeridos */
+.paleta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.paleta li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+}
+.paleta li::before {
+  content: '';
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid color-mix(in srgb, var(--color-acento) 70%, transparent);
+}
+
+/* Cada opción de regalo */
+.regalo {
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.1rem 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-acento) 30%, transparent);
+}
+
+.regalo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.boton-copiar {
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+}
+.boton-copiar:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.boton-copiar:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
+
+/* En pantallas grandes, las dos tarjetas lado a lado */
+@media (min-width: 768px) {
+  .detalles {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+
+/* ---------- Ceremonia y celebración: dos columnas con línea en medio ---------- */
+.eventos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* minmax(0, …) = que nunca se salgan de la pantalla */
+  width: 100%;
+  max-width: 760px;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.evento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem clamp(0.6rem, 3vw, 2.5rem);
+  overflow-wrap: anywhere;   /* si una palabra es muy larga, se parte en vez de salirse */
+}
+
+/* La línea en medio: un borde a la izquierda de la segunda columna */
+.evento + .evento {
+  border-left: 1px solid color-mix(in srgb, var(--color-acento) 55%, transparent);
+}
+
+.evento-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 7vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.evento-hora {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.evento-lugar {
+  font-weight: 600;
+}
+
+.evento-direccion {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.evento-link {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+/* Botones de abajo del mapa */
+.ubicacion-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ubicacion-botones .boton {
+  border: 1px solid transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ubicacion-botones .boton-borde {
+  background: transparent;
+  color: var(--color-acento);
+  border-color: currentColor;
+}
+
+/* Pantallas muy angostas: una columna arriba de la otra, con la línea en medio acostada */
+@media (max-width: 340px) {
+  .eventos { grid-template-columns: 1fr; }
+  .evento + .evento {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-acento) 55%, transparent);
+    padding-top: 1.25rem;
+    margin-top: 0.75rem;
+  }
+}

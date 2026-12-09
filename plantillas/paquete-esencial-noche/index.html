@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentina · Mis XV años</title>
+  <meta name="description" content="Invitación a los XV años de Valentina, 21 de noviembre de 2026.">
+  <meta name="theme-color" content="#141b3a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/confirmacion.css">
+</head>
+<body>
+
+  <!-- 1. PORTADA con cielo estrellado (el canvas lo dibuja JavaScript) -->
+  <header class="portada">
+    <canvas class="estrellas" id="estrellas" aria-hidden="true"></canvas>
+    <div class="portada-contenido">
+      <p class="portada-sub">Mis XV años</p>
+      <h1 class="portada-nombre">Valentina</h1>
+      <p class="portada-frase">Hay noches que se quedan para siempre. Esta quiero vivirla contigo.</p>
+    </div>
+    <a class="portada-bajar" href="#fecha" aria-label="Ver la fecha">⌄</a>
+  </header>
+
+  <main>
+    <!-- 2. RASPA Y DESCUBRE LA FECHA -->
+    <section class="seccion" id="fecha">
+      <h2 class="titulo">Guarda la fecha</h2>
+      <p class="seccion-intro">Raspa la tarjeta con tu dedo para descubrirla</p>
+
+      <div class="raspa" id="raspa">
+        <!-- La fecha real está aquí abajo; el canvas dorado la tapa -->
+        <div class="raspa-fecha">
+          <span class="raspa-dia">Sábado</span>
+          <span class="raspa-numero">21</span>
+          <span class="raspa-mes">de noviembre, 2026</span>
+        </div>
+        <canvas class="raspa-capa" id="raspaCapa" aria-hidden="true"></canvas>
+      </div>
+      <button class="enlace" id="botonDestapar" type="button">Mostrar sin raspar</button>
+
+      <!-- data-fecha: AÑO-MES-DÍA y hora (24 h) del evento -->
+      <div class="cuenta" id="cuenta" data-fecha="2026-11-21T18:00:00">
+        <div><span id="dias">00</span><small>días</small></div>
+        <div><span id="horas">00</span><small>horas</small></div>
+        <div><span id="minutos">00</span><small>minutos</small></div>
+        <div><span id="segundos">00</span><small>segundos</small></div>
+      </div>
+    </section>
+
+    <!-- 3. PADRES Y PADRINOS -->
+    <section class="seccion">
+      <p class="dedicatoria">Con la bendición de Dios y el amor de mis padres</p>
+      <div class="familia">
+        <div>
+          <h2 class="familia-titulo">Mis padres</h2>
+          <p>Laura Méndez Ortiz</p>
+          <p>Roberto Salinas Cruz</p>
+        </div>
+        <div>
+          <h2 class="familia-titulo">Mis padrinos</h2>
+          <p>Gabriela Ortiz Ruiz</p>
+          <p>Fernando Méndez Lara</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROGRAMA (secuencia de la noche) -->
+    <section class="seccion">
+      <h2 class="titulo">La noche</h2>
+      <ol class="programa">
+        <li>
+          <time>18:00</time>
+          <h3>Misa de acción de gracias</h3>
+          <p>Parroquia del Sagrado Corazón</p>
+        </li>
+        <li>
+          <time>20:00</time>
+          <h3>Recepción</h3>
+          <p>Salón Jardín Las Estrellas</p>
+        </li>
+        <li>
+          <time>21:30</time>
+          <h3>Vals</h3>
+          <p>No te lo pierdas</p>
+        </li>
+        <li>
+          <time>22:00</time>
+          <h3>Fiesta</h3>
+          <p>A bailar toda la noche</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. GALERÍA (desliza de lado) -->
+    <section class="seccion seccion-galeria">
+      <h2 class="titulo">Momentos</h2>
+      <div class="galeria" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
+        <figure><img src="assets/imagenes/foto-1.jpg" alt="Valentina" loading="lazy"><figcaption>Mi familia</figcaption></figure>
+        <figure><img src="assets/imagenes/foto-2.jpg" alt="Valentina" loading="lazy"><figcaption>Mis amigas</figcaption></figure>
+        <figure><img src="assets/imagenes/foto-3.jpg" alt="Valentina" loading="lazy"><figcaption>Mis XV</figcaption></figure>
+      </div>
+      <p class="seccion-intro galeria-ayuda">Desliza para ver más</p>
+    </section>
+
+    <!-- 6. VESTIMENTA: colores reservados para la quinceañera -->
+    <section class="seccion">
+      <h2 class="titulo">Vestimenta</h2>
+      <p>Formal. Los siguientes colores están reservados para la quinceañera:</p>
+      <ul class="colores">
+        <li><span style="background:#e9a8c3"></span>Rosa</li>
+        <li><span style="background:#b9a6e0"></span>Lila</li>
+      </ul>
+    </section>
+
+    <!-- 6b. MESA DE REGALOS
+         Cambia la tienda, el número de evento y el link -->
+    <section class="seccion">
+      <h2 class="titulo">Mesa de regalos</h2>
+      <p>Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo:</p>
+      <div class="regalos">
+        <div class="regalo">
+          <span class="regalo-icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="18" width="32" height="8" rx="1"/><path d="M11 26v14h26V26"/><path d="M24 18v22"/><path d="M24 18c-3-6-10-7-10-2.2 0 2.2 3 2.2 10 2.2zM24 18c3-6 10-7 10-2.2 0 2.2-3 2.2-10 2.2z"/></svg></span>
+          <h3>Liverpool</h3>
+          <p>Número de evento<br><strong>51234567</strong></p>
+          <div class="regalo-botones">
+            <button class="boton boton-borde" type="button" data-copiar="51234567">Copiar número</button>
+            <a class="boton boton-borde" href="URL_DE_LA_MESA_DE_REGALOS" target="_blank" rel="noopener">Ver mesa</a>
+          </div>
+        </div>
+        <div class="regalo">
+          <span class="regalo-icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="34" height="22" rx="2"/><path d="m7 15 17 12 17-12"/></svg></span>
+          <h3>Lluvia de sobres</h3>
+          <p>El día del evento habrá un buzón para tus sobres.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. UBICACIÓN -->
+    <section class="seccion">
+      <h2 class="titulo">Dónde</h2>
+      <p><strong>Salón Jardín Las Estrellas</strong><br>Av. de los Maestros 120, Zapopan, Jal.</p>
+      <div class="mapa">
+        <!-- Google Maps → Compartir → Insertar un mapa → copia solo lo que va en src="..." -->
+        <iframe src="URL_DEL_MAPA_EMBEBIDO" loading="lazy" allowfullscreen title="Mapa del salón"></iframe>
+      </div>
+      <div class="botones">
+        <a class="boton" href="URL_DE_GOOGLE_MAPS" target="_blank" rel="noopener">Cómo llegar</a>
+        <!-- Agregar al calendario: cambia los data-* -->
+        <span class="calendario"
+              data-titulo="XV años de Valentina"
+              data-inicio="2026-11-21T18:00:00"
+              data-fin="2026-11-22T02:00:00"
+              data-lugar="Salón Jardín Las Estrellas, Av. de los Maestros 120, Zapopan, Jal.">
+          <a class="boton boton-borde" data-calendario="google" target="_blank" rel="noopener">Google Calendar</a>
+          <button class="boton boton-borde" type="button" data-calendario="ics">iPhone / Outlook</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- 8. CONFIRMACIÓN
+         Configura: data-whatsapp, data-hoja y data-evento -->
+    <section class="seccion" id="confirmar">
+      <h2 class="titulo">¿Me acompañas?</h2>
+      <p class="seccion-intro">Confirma antes del 7 de noviembre</p>
+      <p id="avisoPase" class="rsvp-pase" hidden></p>
+
+      <form id="formConfirmacion" class="rsvp"
+            data-whatsapp=""
+            data-hoja=""
+            data-evento="los XV años de Valentina">
+        <label class="rsvp-campo">
+          <span>Nombre completo</span>
+          <input type="text" name="nombre" required autocomplete="name">
+        </label>
+
+        <fieldset class="rsvp-opciones">
+          <legend>¿Vas a venir?</legend>
+          <div class="rsvp-opciones-botones">
+            <label><input type="radio" name="asistencia" value="si" checked><span>¡Sí, ahí estaré!</span></label>
+            <label><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+          </div>
+        </fieldset>
+
+        <label class="rsvp-campo" id="grupoPersonas">
+          <span>¿Cuántas personas?</span>
+          <select name="personas" data-max="6"></select>
+        </label>
+
+        <label class="rsvp-campo">
+          <span>Un mensaje para Valentina (opcional)</span>
+          <textarea name="mensaje" rows="3"></textarea>
+        </label>
+
+        <button class="boton" type="submit">Enviar confirmación</button>
+      </form>
+
+      <div id="rsvpGracias" class="rsvp-gracias" tabindex="-1" hidden></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Invitación hecha con Nubpy</p>
+  </footer>
+
+  <!-- MÚSICA: pon tu canción en assets/audio/cancion.mp3 -->
+  <audio id="audioFondo" loop preload="none" src="assets/audio/cancion.mp3"></audio>
+  <button id="botonMusica" class="boton-musica" type="button" aria-label="Reproducir música">♪</button>
+
+  <script src="js/principal.js"></script>
+  <script src="js/confirmacion.js"></script>
+</body>
+</html>

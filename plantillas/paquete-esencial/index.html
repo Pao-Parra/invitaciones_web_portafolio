@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nubpy - Paquete Esencial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/confirmacion.css">
+</head>
+<body>
+
+  <!-- 1. PORTADA: los nombres se escriben solos, como con pluma dorada.
+       ✏️ Cambia los nombres SOLO aquí, en el <h1>. La animación los toma de ahí
+       (el código está en js/portada.js) -->
+  <section class="portada" id="portada">
+    <svg class="marco" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="18" pathLength="1"/></svg>
+    <p class="portada-etiqueta">Nos casamos</p>
+    <h1 class="portada-nombres">Mia &amp; Luis</h1>
+    <span class="portada-linea" aria-hidden="true"></span>
+    <p class="portada-fecha">15 · 11 · 2026</p>
+  </section>
+
+  <!-- 2. CUENTA REGRESIVA -->
+  <section class="seccion seccion-alterna">
+    <h2 class="seccion-titulo revelar">Faltan</h2>
+    <!-- data-fecha: AÑO-MES-DÍA y hora (24 h) del evento -->
+    <div class="cuenta-regresiva revelar" data-fecha="2026-11-15T17:00:00">
+      <div class="cuenta-bloque"><span id="dias">00</span><small>días</small></div>
+      <div class="cuenta-bloque"><span id="horas">00</span><small>horas</small></div>
+      <div class="cuenta-bloque"><span id="minutos">00</span><small>min</small></div>
+      <div class="cuenta-bloque"><span id="segundos">00</span><small>seg</small></div>
+    </div>
+  </section>
+
+    <!-- CARRUSEL -->
+    <section class="seccion">
+    <h2 class="seccion-titulo revelar">Nuestros momentos</h2>
+    <div class="swiper carrusel revelar">
+        <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="assets/imagenes/foto-1.jpg" alt="Foto de la pareja" loading="lazy"></div>
+        <div class="swiper-slide"><img src="assets/imagenes/foto-2.jpg" alt="Foto de la pareja" loading="lazy"></div>
+        <div class="swiper-slide"><img src="assets/imagenes/foto-3.jpg" alt="Foto de la pareja" loading="lazy"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+    </section>
+
+  <!-- 3. CEREMONIA Y CELEBRACIÓN
+       Izquierda: ceremonia · Derecha: celebración (con una línea en medio) -->
+  <section class="seccion">
+    <h2 class="seccion-titulo revelar">Ceremonia y celebración</h2>
+    <p class="seccion-destacado revelar">Domingo 15 de noviembre de 2026</p>
+
+    <div class="eventos revelar">
+      <div class="evento">
+        <h3 class="evento-titulo">Ceremonia</h3>
+        <p class="evento-hora">5:00 p. m.</p>
+        <p class="evento-lugar">Nombre de la iglesia</p>
+        <p class="evento-direccion">Calle y número, Colonia, Ciudad</p>
+        <a class="evento-link" href="URL_DE_GOOGLE_MAPS_CEREMONIA" target="_blank" rel="noopener">Ver ubicación</a>
+      </div>
+      <div class="evento">
+        <h3 class="evento-titulo">Celebración</h3>
+        <p class="evento-hora">7:00 p. m.</p>
+        <p class="evento-lugar">Nombre del salón o jardín</p>
+        <p class="evento-direccion">Calle y número, Colonia, Ciudad</p>
+        <a class="evento-link" href="URL_DE_GOOGLE_MAPS" target="_blank" rel="noopener">Ver ubicación</a>
+      </div>
+    </div>
+
+    <div class="mapa revelar">
+      <iframe
+        src="URL_DEL_MAPA_EMBEBIDO"
+        loading="lazy"
+        allowfullscreen
+        title="Mapa de la ubicación del evento"></iframe>
+    </div>
+
+    <!-- Botones: cómo llegar + agendar. Cambia los data-* con los datos del evento -->
+    <div class="ubicacion-botones calendario revelar"
+         data-titulo="Boda de Mia y Luis"
+         data-inicio="2026-11-15T17:00:00"
+         data-fin="2026-11-16T02:00:00"
+         data-lugar="Nombre del salón o jardín, Calle y número, Ciudad">
+      <a class="boton" href="URL_DE_GOOGLE_MAPS" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="boton boton-borde" data-calendario="google" target="_blank" rel="noopener">Agendar en Google Calendar</a>
+      <button class="boton boton-borde" type="button" data-calendario="ics">Agendar en iPhone / Outlook</button>
+    </div>
+  </section>
+
+  <!-- ITINERARIO: cada <li> es un momento del día.
+       Para agregar uno, copia un <li> completo; para quitarlo, bórralo -->
+  <section class="seccion">
+    <h2 class="seccion-titulo revelar">Itinerario</h2>
+    <ol class="itinerario revelar">
+      <li><time>17:00</time><span>Ceremonia religiosa</span></li>
+      <li><time>19:00</time><span>Recepción</span></li>
+      <li><time>20:30</time><span>Cena</span></li>
+      <li><time>21:30</time><span>Primer baile</span></li>
+      <li><time>22:00</time><span>¡A bailar!</span></li>
+    </ol>
+  </section>
+
+  <!-- DETALLES: CÓDIGO DE VESTIMENTA Y MESA DE REGALOS
+       Cambia los textos, los colores sugeridos (style="--c:...") y el número de evento -->
+  <section class="seccion detalles">
+    <div class="detalle revelar">
+      <span class="detalle-icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13a4 4 0 1 1 6 3.5c-1.3.7-2 1.6-2 3V22"/><path d="M24 22 6.5 34.2A1.9 1.9 0 0 0 7.6 37.6h32.8a1.9 1.9 0 0 0 1.1-3.4L24 22z"/></svg></span>
+      <h2 class="detalle-titulo">Código de vestimenta</h2>
+      <p class="detalle-etiqueta">Formal</p>
+      <p>Te sugerimos estos tonos. Con cariño, reservamos el color blanco para la novia.</p>
+      <ul class="paleta" aria-label="Colores sugeridos">
+        <li style="--c:#6b7f4f"><span>Olivo</span></li>
+        <li style="--c:#a3a77e"><span>Salvia</span></li>
+        <li style="--c:#c9b99a"><span>Arena</span></li>
+        <li style="--c:#8a6f55"><span>Café</span></li>
+      </ul>
+    </div>
+
+    <div class="detalle revelar">
+      <span class="detalle-icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="18" width="32" height="8" rx="1"/><path d="M11 26v14h26V26"/><path d="M24 18v22"/><path d="M24 18c-3-6-10-7-10-2.2 0 2.2 3 2.2 10 2.2zM24 18c3-6 10-7 10-2.2 0 2.2-3 2.2-10 2.2z"/></svg></span>
+      <h2 class="detalle-titulo">Mesa de regalos</h2>
+      <p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros:</p>
+
+      <div class="regalo">
+        <p class="detalle-etiqueta">Liverpool</p>
+        <p>Número de evento: <strong>51234567</strong></p>
+        <div class="regalo-botones">
+          <button class="boton-copiar" type="button" data-copiar="51234567">Copiar número</button>
+          <a class="boton-copiar" href="URL_DE_LA_MESA_DE_REGALOS" target="_blank" rel="noopener">Ver mesa</a>
+        </div>
+      </div>
+
+      <div class="regalo">
+        <p class="detalle-etiqueta">Lluvia de sobres</p>
+        <p>El día del evento habrá un buzón para tus sobres.</p>
+      </div>
+
+      <!-- (Opcional) TRANSFERENCIA: quita los "<!- -" y "- ->" de abajo para mostrarla
+      <div class="regalo">
+        <p class="detalle-etiqueta">Transferencia</p>
+        <p>Banco · Nombre del titular<br>CLABE: <strong>000 000 0000 0000 0000</strong></p>
+        <div class="regalo-botones">
+          <button class="boton-copiar" type="button" data-copiar="000000000000000000">Copiar CLABE</button>
+        </div>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- 4. CONFIRMACIÓN DE ASISTENCIA
+       Configura aquí: data-whatsapp (número del organizador), data-hoja (URL de Google Apps Script)
+       y data-evento. Puedes usar solo uno de los dos o ambos. -->
+  <section class="seccion seccion-alterna" id="confirmar">
+    <h2 class="seccion-titulo revelar">Confirma tu asistencia</h2>
+    <p class="revelar">Nos encantaría contar contigo. Por favor confirma antes del 1 de noviembre.</p>
+    <p id="avisoPase" class="rsvp-pase" hidden></p>
+
+    <form id="formConfirmacion" class="rsvp revelar"
+          data-whatsapp=""
+          data-hoja=""
+          data-evento="la boda de Mia y Luis">
+      <label class="rsvp-campo">
+        <span>Nombre completo</span>
+        <input type="text" name="nombre" required autocomplete="name">
+      </label>
+
+      <fieldset class="rsvp-opciones">
+        <legend>¿Nos acompañas?</legend>
+        <div class="rsvp-opciones-botones">
+          <label><input type="radio" name="asistencia" value="si" checked><span>Sí, ahí estaré</span></label>
+          <label><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+        </div>
+      </fieldset>
+
+      <label class="rsvp-campo" id="grupoPersonas">
+        <span>¿Cuántas personas asistirán?</span>
+        <select name="personas" data-max="6"></select>
+      </label>
+
+      <label class="rsvp-campo">
+        <span>Mensaje para los novios (opcional)</span>
+        <textarea name="mensaje" rows="3"></textarea>
+      </label>
+
+      <button class="boton" type="submit">Enviar confirmación</button>
+    </form>
+
+    <div id="rsvpGracias" class="rsvp-gracias" tabindex="-1" hidden></div>
+  </section>
+
+  <!-- 5. PIE -->
+  <footer class="pie">
+    <p>Hecho con Nubpy</p>
+  </footer>
+
+  <!-- 6. MÚSICA (opcional) -->
+  <audio id="audioFondo" loop src="assets/audio/cancion.mp3"></audio>
+  <button id="botonMusica" class="boton-musica" aria-label="Activar o pausar música">♪</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/portada.js"></script>
+  <script src="js/principal.js"></script>
+  <script src="js/confirmacion.js"></script>
+</body>
+</html>

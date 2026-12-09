@@ -1,0 +1,602 @@
+/* =====================================================================
+   NUBPY · Paquete DELUXE · Plantilla "Clásica"
+   - La foto principal es el fondo de TODA la invitación y se mueve al bajar
+   - Portada con animación de anillos
+   Para cambiar colores de toda la invitación, cambia solo :root
+   ===================================================================== */
+:root {
+  --color-texto: #f6eee2;          /* crema: letras */
+  --color-suave: #d9cbb6;          /* textos secundarios */
+  --color-acento: #d9b46a;         /* dorado: títulos, botones, líneas */
+  --color-sombra: 22, 15, 9;       /* café muy oscuro (en R, G, B) para oscurecer la foto */
+  --panel: rgba(22, 15, 9, 0.48);  /* fondo de los paneles de cada sección */
+  --fuente-titulo: 'Playfair Display', Georgia, serif;
+  --fuente-texto: 'Montserrat', 'Segoe UI', sans-serif;
+
+  /* para el formulario de confirmación */
+  --rsvp-texto-activo: #1c140d;
+  --rsvp-color-error: #ffb4ab;
+}
+
+/* ---------- COLOR DE LOS ANILLOS ----------
+   Dorado (así viene). Para plateado u oro rosa, en el HTML cambia
+   class="anillos" por class="anillos anillos-plata" o "anillos anillos-rosa" */
+.anillos {
+  --oro-1: #6e4d16;
+  --oro-2: #c99a3e;
+  --oro-3: #f7e3a3;
+  --oro-4: #fff8dc;
+  --oro-5: #9a7128;
+}
+.anillos-plata {
+  --oro-1: #5c6168;
+  --oro-2: #a9afb7;
+  --oro-3: #e4e8ec;
+  --oro-4: #ffffff;
+  --oro-5: #7d838b;
+}
+.anillos-rosa {
+  --oro-1: #7a3f33;
+  --oro-2: #c98a76;
+  --oro-3: #f3c9b8;
+  --oro-4: #fff0ea;
+  --oro-5: #a3604f;
+}
+.anillos .o1 { stop-color: var(--oro-1); }
+.anillos .o2 { stop-color: var(--oro-2); }
+.anillos .o3 { stop-color: var(--oro-3); }
+.anillos .o4 { stop-color: var(--oro-4); }
+.anillos .o5 { stop-color: var(--oro-5); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-weight: 300;
+  line-height: 1.7;
+  background: rgb(var(--color-sombra));  /* color de respaldo mientras carga la foto */
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+/* =====================================================================
+   FONDO FIJO (la foto detrás de todo)
+   ===================================================================== */
+.fondo-fijo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.fondo-fijo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;    /* ← qué parte de la foto se ve (horizontal, vertical) */
+  transform: scale(1.08);          /* el JS la mueve y la acerca al bajar */
+  will-change: transform;
+}
+/* Capa oscura fija encima de la foto (para que se lea el texto) */
+.fondo-fijo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--color-sombra), 0.55) 0%, rgba(var(--color-sombra), 0.1) 70%),
+    rgba(var(--color-sombra), 0.15);
+}
+/* Capa oscura EXTRA: aparece cuando empieza la animación (la foto "se oscurece") */
+.fondo-fijo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(var(--color-sombra), 0.35);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+body.animada .fondo-fijo::before { opacity: 1; }
+
+/* =====================================================================
+   1. PORTADA
+   ===================================================================== */
+.portada {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+  overflow: hidden;
+}
+
+.portada-etiqueta {
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-suave);
+}
+
+/* --- Lo que se ve al abrir (centrado) --- */
+.portada-inicio {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.portada-inicio-nombres {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.8rem, 10vw, 5.5rem);
+  line-height: 1.1;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+body.animada .portada-inicio {
+  opacity: 0;
+  transform: translateY(-30px) scale(0.96);
+  pointer-events: none;
+}
+
+/* --- Lo que queda al final (texto + anillos) --- */
+.portada-final {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 1150px;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.portada-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 30rem;
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 1s ease 1.6s, transform 1s ease 1.6s;   /* aparece después de los anillos */
+}
+body.animada .portada-texto { opacity: 1; transform: none; }
+
+.portada-nombres {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 4.75rem);
+  line-height: 1.05;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+.portada-nombres span { color: var(--color-acento); font-style: italic; }
+
+.portada-frase {
+  color: var(--color-suave);
+  font-size: 0.95rem;
+}
+
+/* --- Los anillos y su entrada --- */
+.anillos-caja {
+  width: min(78vw, 460px);
+  perspective: 900px;            /* da profundidad a los giros en 3D */
+}
+.anillos {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* posición ANTES de la animación: abajo, chiquitos, girados y borrosos */
+  opacity: 0;
+  transform: translateY(60vh) rotateX(65deg) rotateZ(-35deg) scale(0.35);
+  filter: blur(6px);
+  transition:
+    transform 1.8s cubic-bezier(0.16, 0.84, 0.3, 1) 0.3s,
+    opacity 0.8s ease 0.3s,
+    filter 1.2s ease 0.5s;
+}
+/* posición FINAL: en su lugar, ligeramente inclinados */
+body.animada .anillos {
+  opacity: 1;
+  transform: translateY(0) rotateX(12deg) rotateZ(-8deg) scale(1);
+  filter: blur(0);
+}
+/* cuando ya llegaron, flotan suavecito para siempre */
+body.anillos-listos .anillos {
+  animation: flotar 5s ease-in-out infinite;
+}
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotateX(12deg) rotateZ(-8deg); }
+  50%      { transform: translateY(-12px) rotateX(16deg) rotateZ(-5deg); }
+}
+
+/* Cada anillo gira un poquito por su cuenta al entrar */
+.anillo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 2s cubic-bezier(0.16, 0.84, 0.3, 1) 0.3s;
+}
+.anillo-1 { transform: rotate(-25deg) translateX(-30px); }
+.anillo-2 { transform: rotate(25deg) translateX(30px); }
+.anillo-cruce { opacity: 0; transition: opacity 0.4s ease 1.6s; }
+body.animada .anillo { transform: none; }
+body.animada .anillo-cruce { opacity: 1; }
+
+/* =====================================================================
+   SECCIONES (todas encima de la foto de fondo)
+   ===================================================================== */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.5rem 1.25rem;
+}
+
+/* Panel de cristal: deja ver la foto detrás, borrosa */
+.panel {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.25rem;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.panel-ancho { max-width: 52rem; }
+
+.titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 8vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.subtitulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  color: var(--color-acento);
+  margin-bottom: 0.25rem;
+}
+
+.etiqueta {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.icono { width: 2.75rem; color: var(--color-acento); }
+.icono svg { display: block; width: 100%; }
+
+.enlace {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  text-underline-offset: 4px;
+}
+
+/* Aparecer suave al bajar (lo activa el JS) */
+.revelar {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.revelar.visible { opacity: 1; transform: none; }
+
+/* ---------- 2. Cuenta regresiva ---------- */
+.cuenta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 26rem;
+}
+.cuenta div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cuenta div + div { border-left: 1px solid rgba(217, 180, 106, 0.35); }
+.cuenta span {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.cuenta small { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--color-suave); }
+.fecha-texto { color: var(--color-suave); }
+
+/* ---------- Dos columnas (padres, ceremonia, hospedaje) ---------- */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  gap: 0;
+  overflow-wrap: anywhere;
+}
+.dos-columnas > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem clamp(0.5rem, 3vw, 2rem);
+}
+.dos-columnas.con-linea > div + div {
+  border-left: 1px solid rgba(217, 180, 106, 0.45);
+}
+
+.dedicatoria {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+  line-height: 1.4;
+  max-width: 24rem;
+}
+.padrinos { margin-top: 0.5rem; }
+
+.evento-hora { font-weight: 600; letter-spacing: 0.12em; }
+.evento-lugar { font-weight: 600; }
+.evento-direccion { font-size: 0.88rem; color: var(--color-suave); }
+
+.mapa { width: 100%; margin-top: 0.5rem; }
+.mapa iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- 5. Itinerario ---------- */
+.itinerario {
+  list-style: none;
+  width: 100%;
+  max-width: 22rem;
+  text-align: left;
+  border-left: 1px solid rgba(217, 180, 106, 0.5);
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 1.4rem;
+}
+.itinerario li { position: relative; }
+.itinerario li::before {          /* el puntito dorado */
+  content: '';
+  position: absolute;
+  left: calc(-1.5rem - 5px);
+  top: 0.55rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-acento);
+  box-shadow: 0 0 0 4px rgba(217, 180, 106, 0.2);
+}
+.itinerario time {
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  color: var(--color-acento);
+  font-variant-numeric: lining-nums;
+}
+.itinerario h3 { font-weight: 400; font-size: 1rem; letter-spacing: 0.05em; }
+
+/* ---------- 6. Galería ---------- */
+.seccion-galeria { padding-left: 0; padding-right: 0; gap: 1.5rem; }
+.galeria {
+  display: flex;
+  gap: 1.25rem;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 1rem 0;
+  scrollbar-width: none;
+}
+/* Espacios invisibles al principio y al final: así la primera y la última foto
+   también pueden quedar al centro */
+.galeria::before,
+.galeria::after {
+  content: '';
+  flex: 0 0 calc(50% - min(36vw, 160px) - 1.25rem);
+}
+.galeria::-webkit-scrollbar { display: none; }
+.galeria:focus-visible { outline: 2px solid var(--color-acento); outline-offset: -2px; }
+.galeria figure {
+  flex: 0 0 min(72vw, 320px);
+  scroll-snap-align: center;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 3px solid transparent;
+  opacity: 0.55;
+  transform: scale(0.88);
+  transition: transform 0.6s ease, opacity 0.6s ease, border-color 0.6s ease;
+}
+.galeria figure.activa {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 25px 45px -20px rgba(0, 0, 0, 0.7);
+}
+.galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+.galeria-puntos { display: flex; gap: 0.5rem; }
+.galeria-puntos button {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-texto);
+  opacity: 0.4;
+  cursor: pointer;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+.galeria-puntos button.activo { width: 1.4rem; opacity: 1; }
+
+/* ---------- 7. Vestimenta y regalos ---------- */
+.tarjetas {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 62rem;
+}
+.tarjetas .panel { max-width: none; }
+
+.paleta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.paleta li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--color-suave);
+}
+.paleta li::before {
+  content: '';
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid rgba(246, 238, 226, 0.7);
+}
+
+.regalo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(217, 180, 106, 0.3);
+}
+
+/* ---------- Botones ---------- */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+.boton {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #1c140d;
+  background: var(--color-acento);
+  border: 1px solid var(--color-acento);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.boton-borde { background: transparent; color: var(--color-acento); }
+.boton-borde:hover { background: rgba(217, 180, 106, 0.15); }
+.boton-chico { padding: 0.6rem 1.2rem; font-size: 0.72rem; }
+.boton:focus-visible,
+.enlace:focus-visible { outline: 2px solid var(--color-texto); outline-offset: 3px; }
+
+.boton-musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-acento);
+  background: rgba(22, 15, 9, 0.6);
+  color: var(--color-acento);
+  font-size: 1.1rem;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 3rem 1rem 5rem;
+  font-size: 0.8rem;
+  color: var(--color-suave);
+}
+.pie-nombres {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--color-texto);
+}
+
+/* =====================================================================
+   PANTALLAS GRANDES
+   ===================================================================== */
+@media (min-width: 860px) {
+  /* Portada final: texto a la izquierda, anillos a la derecha (como en tu Figma) */
+  .portada-final {
+    grid-template-columns: 1fr 1fr;
+    justify-items: start;
+    text-align: left;
+    gap: 3rem;
+  }
+  .portada-texto { align-items: flex-start; }
+  .anillos-caja { justify-self: center; }
+
+  .seccion { padding: 5rem 2rem; }
+  .panel { padding: 3rem 2.5rem; }
+  .tarjetas { grid-template-columns: 1fr 1fr; align-items: start; }
+
+  /* el itinerario se acomoda en horizontal */
+  .itinerario {
+    max-width: none;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    border-left: 0;
+    border-top: 1px solid rgba(217, 180, 106, 0.5);
+    padding: 1.5rem 0 0;
+    text-align: center;
+  }
+  .itinerario li::before { left: 50%; top: calc(-1.5rem - 5px); translate: -50% 0; }
+}
+
+/* Pantallas muy angostas: las columnas se apilan */
+@media (max-width: 340px) {
+  .dos-columnas { grid-template-columns: 1fr; }
+  .dos-columnas.con-linea > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(217, 180, 106, 0.45);
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+  }
+}
+
+/* Si la persona pidió menos movimiento, mostramos todo ya en su lugar */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  html { scroll-behavior: auto; }
+}

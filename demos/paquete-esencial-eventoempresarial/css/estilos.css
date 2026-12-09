@@ -1,0 +1,546 @@
+:root {
+  --color-fondo: #02253e;
+  --color-fondo-alterno: rgba(16, 7, 7, 0.435);
+  --color-texto: white;
+  --color-acento: rgb(139, 177, 255);
+  --fuente-titulo: 'Great Vibes', cursive; 
+  --fuente-texto: 'Montserrat', sans-serif;  
+
+  /* ---- VIDEO DE LA PORTADA ---- */
+  --portada-oscuridad: 0.45;     /* capa oscura sobre el video: 0 = nada · 0.7 = muy oscuro */
+  --portada-degradado: 30%;      /* qué tanto de abajo se funde con el color de fondo: 0% = nada · 50% = media pantalla */
+  --portada-siguiente: var(--color-fondo-alterno);   /* el tono de la sección de abajo (si no es "alterna", pon: transparent) */
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+ 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
+
+  
+}
+
+.portada {
+  position: relative;      /* el video se acomoda dentro de la portada */
+  overflow: hidden;        /* lo que sobre del video no se sale */
+}
+
+.portada-video {
+  position: absolute;
+  inset: 0;                /* ocupa toda la portada */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* llena el espacio sin deformarse (recorta las orillas) */
+  z-index: 0;
+}
+
+/* Dos capas encima del video:
+   1) el degradado de abajo, que funde el video con el color de fondo de la siguiente sección
+      (con varios pasos suavecitos para que no se vea una línea)
+   2) una capa oscura pareja para que se lean los textos */
+.portada-velo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --d: var(--portada-degradado);
+}
+.portada-velo::before,
+.portada-velo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* misma forma de degradado para las dos capas de color (así se funde exacto con la sección de abajo) */
+  --f: transparent calc(100% - var(--d)),
+       color-mix(in srgb, var(--c) 6%, transparent)  calc(100% - var(--d) * 0.8),
+       color-mix(in srgb, var(--c) 22%, transparent) calc(100% - var(--d) * 0.6),
+       color-mix(in srgb, var(--c) 48%, transparent) calc(100% - var(--d) * 0.4),
+       color-mix(in srgb, var(--c) 78%, transparent) calc(100% - var(--d) * 0.2),
+       color-mix(in srgb, var(--c) 94%, transparent) calc(100% - var(--d) * 0.08),
+       var(--c) 100%;
+  background: linear-gradient(to bottom, var(--f));
+}
+.portada-velo::before { --c: var(--color-fondo); }          /* 1) se funde con el color de fondo */
+.portada-velo::after  { --c: var(--portada-siguiente); }    /* 2) encima, el tono de la sección de abajo */
+.portada-velo {                                             /* 3) capa oscura pareja para leer los textos */
+  background: rgba(0, 0, 0, var(--portada-oscuridad));
+}
+
+.portada > *:not(.portada-video):not(.portada-velo) {
+  position: relative;
+  z-index: 2;              /* los textos quedan encima del video y del velo */
+}
+
+.portada-etiqueta,
+.portada-fecha {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 300;
+  font-size: 0.9rem;
+}
+
+.portada-nombres {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 400;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);   /* se lee bien aunque el video tenga partes claras */
+  
+ 
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 4rem 1.5rem;
+}
+
+.seccion-alterna {
+  background: var(--color-fondo-alterno);
+}
+
+.seccion-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 400;
+  color: var(--color-acento);
+}
+
+.seccion-destacado {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Cuenta regresiva ---------- */
+.cuenta-regresiva {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.cuenta-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.25rem;
+  border: 1px solid var(--color-acento);
+  border-radius: 0.5rem;
+}
+
+.cuenta-bloque span {
+  font-size: clamp(1.5rem, 7vw, 2.25rem);
+  font-weight: 600;
+}
+
+.cuenta-bloque small {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.65rem;
+}
+
+/* ---------- Carrusel ---------- */
+.carrusel {
+  --swiper-theme-color: var(--color-acento);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.carrusel img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+/* ---------- Mapa y formulario ---------- */
+.mapa,
+.formulario {
+  width: 100%;
+  max-width: 600px;
+}
+
+.mapa iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.formulario iframe {
+  width: 100%;
+  height: 700px;
+  border: 0;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  background: var(--color-acento);
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.boton-musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-acento);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 768px) {
+  .seccion {
+    padding: 6rem 2rem;
+  }
+
+  .mapa iframe {
+    height: 380px;
+  }
+
+  
+}
+
+/* ---------- Formulario de confirmación ----------
+   El texto de esta invitación es blanco y el fondo es claro,
+   así que al formulario le damos letras oscuras para que se lea. */
+.rsvp,
+.rsvp-pase,
+.rsvp-gracias {
+  color: #4b4630;
+}
+
+
+/* ---------- Vestimenta y mesa de regalos ---------- */
+.detalles {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2.25rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-acento) 5%, transparent);
+}
+
+.detalle-icono {
+  width: 3rem;
+  color: var(--color-acento);
+}
+.detalle-icono svg { display: block; width: 100%; }
+
+.detalle-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.detalle-etiqueta {
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.detalle p { max-width: 26rem; }
+
+/* Circulitos de colores sugeridos */
+.paleta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.paleta li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+}
+.paleta li::before {
+  content: '';
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid color-mix(in srgb, var(--color-acento) 70%, transparent);
+}
+
+/* Cada opción de regalo */
+.regalo {
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.1rem 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-acento) 30%, transparent);
+}
+
+.regalo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.boton-copiar {
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+}
+.boton-copiar:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.boton-copiar:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
+
+/* Solo queda la tarjeta de vestimenta: va centrada y no muy ancha */
+.detalles { max-width: 560px; }
+
+
+/* ---------- Ceremonia y celebración: dos columnas con línea en medio ---------- */
+.eventos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* minmax(0, …) = que nunca se salgan de la pantalla */
+  width: 100%;
+  max-width: 760px;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.evento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem clamp(0.6rem, 3vw, 2.5rem);
+  overflow-wrap: anywhere;   /* si una palabra es muy larga, se parte en vez de salirse */
+}
+
+/* La línea en medio: un borde a la izquierda de la segunda columna */
+.evento + .evento {
+  border-left: 1px solid color-mix(in srgb, var(--color-acento) 55%, transparent);
+}
+
+.evento-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 7vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.evento-hora {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.evento-lugar {
+  font-weight: 600;
+}
+
+.evento-direccion {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.evento-link {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+/* Botones de abajo del mapa */
+.ubicacion-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ubicacion-botones .boton {
+  border: 1px solid transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ubicacion-botones .boton-borde {
+  background: transparent;
+  color: var(--color-acento);
+  border-color: currentColor;
+}
+
+/* Pantallas muy angostas: una columna arriba de la otra, con la línea en medio acostada */
+@media (max-width: 340px) {
+  .eventos { grid-template-columns: 1fr; }
+  .evento + .evento {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-acento) 55%, transparent);
+    padding-top: 1.25rem;
+    margin-top: 0.75rem;
+  }
+}
+
+
+/* ---------- Itinerario: línea de tiempo ----------
+   Una línea vertical con un puntito por cada momento del evento */
+.agenda {
+  list-style: none;
+  width: 100%;
+  max-width: 560px;
+  margin: 1rem 0 0.5rem;
+  text-align: left;
+  position: relative;
+}
+.agenda::before {                 /* la línea */
+  content: '';
+  position: absolute;
+  left: 6.2rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-texto) 45%, transparent);
+}
+.agenda li {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  column-gap: 1.6rem;
+  padding: 0.9rem 0;
+  position: relative;
+}
+.agenda li::before {              /* el puntito */
+  content: '';
+  position: absolute;
+  left: calc(6.2rem - 6px);
+  top: 1.35rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-fondo);
+  border: 2px solid var(--color-texto);
+}
+.agenda time {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  padding-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.agenda h3 {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+.agenda p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* ---------- El lugar ---------- */
+.lugar {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-texto) 35%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-texto) 8%, transparent);
+}
+.lugar-etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+.lugar-nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  line-height: 1.2;
+}
+.lugar-direccion { font-size: 0.95rem; opacity: 0.9; }
+
+/* Celulares angostos: la hora se pone arriba del título */
+@media (max-width: 360px) {
+  .agenda::before, .agenda li::before { left: 0.4rem; }
+  .agenda li { grid-template-columns: 1fr; padding-left: 1.8rem; }
+  .agenda time { text-align: left; }
+}
+
+/* Si la persona pidió menos movimiento, el video se queda quieto (se ve el poster) */
+@media (prefers-reduced-motion: reduce) {
+  .portada-video { display: none; }
+  .portada { background: #000 url("../assets/video/portada-poster.jpg") center / cover; }
+}

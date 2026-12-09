@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de pases · Nubpy</title>
+  <style>
+    :root {
+      --fondo: #f5f6f8;
+      --tarjeta: #ffffff;
+      --texto: #1d2433;
+      --suave: #5d6678;
+      --linea: #dde1e8;
+      --acento: #3d4fd6;
+      --whats: #1f8f4e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+    main { max-width: 56rem; margin: 0 auto; display: grid; gap: 1.5rem; }
+    h1 { font-size: 1.6rem; }
+    .ayuda { color: var(--suave); max-width: 44rem; }
+    .tarjeta {
+      background: var(--tarjeta);
+      border: 1px solid var(--linea);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+    label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.95rem; }
+    label small { font-weight: 400; color: var(--suave); }
+    input, textarea {
+      font: inherit; font-size: 1rem; font-weight: 400;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--linea);
+      border-radius: 0.5rem;
+      width: 100%;
+    }
+    textarea { min-height: 9rem; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.95rem; }
+    input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--acento); outline-offset: 2px;
+    }
+    .acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    button, .btn {
+      font: inherit; font-size: 0.9rem; font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--linea);
+      background: #fff; color: var(--texto);
+      cursor: pointer; text-decoration: none;
+      white-space: nowrap;
+    }
+    .primario { background: var(--acento); border-color: var(--acento); color: #fff; }
+    .btn-whats { background: var(--whats); border-color: var(--whats); color: #fff; }
+    .total { color: var(--suave); }
+    .lista { display: grid; gap: 0.6rem; }
+    .fila {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--linea);
+      border-radius: 0.6rem;
+      background: #fff;
+    }
+    .fila-nombre { font-weight: 600; }
+    .fila-link { grid-column: 1 / -1; font-size: 0.8rem; color: var(--suave); word-break: break-all; }
+    .fila .acciones { justify-content: flex-end; }
+    @media (max-width: 560px) {
+      .fila { grid-template-columns: 1fr; }
+      .fila .acciones { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Generador de pases</h1>
+    <p class="ayuda">Crea un link personalizado para cada invitado. Al abrirlo, la invitación lo saluda por su nombre, ya trae su nombre escrito en la confirmación y no deja confirmar más lugares de los asignados.</p>
+  </header>
+
+  <section class="tarjeta">
+    <label>Link de la invitación
+      <small>El link publicado, por ejemplo https://tusitio.com/boda-ana-luis/</small>
+      <input id="urlBase" type="url" placeholder="https://..." autocomplete="off">
+    </label>
+
+    <label>Invitados
+      <small>Uno por renglón: nombre, número de lugares. Puedes pegarlo desde Excel o Sheets.</small>
+      <textarea id="listaInvitados" placeholder="Familia Pérez, 4&#10;Tía Lupita, 2&#10;Carlos Ramírez, 1"></textarea>
+    </label>
+
+    <label>Mensaje para enviar por WhatsApp
+      <small>Usa {nombre}, {pases} y {link}; se cambian por los datos de cada invitado.</small>
+      <textarea id="plantillaMensaje" style="min-height:6rem">¡Hola {nombre}! 💌 Con mucho cariño te compartimos nuestra invitación. Tienes {pases} lugar(es) reservado(s). Por favor confirma en el link: {link}</textarea>
+    </label>
+
+    <div class="acciones">
+      <button class="primario" id="botonGenerar" type="button">Generar links</button>
+    </div>
+  </section>
+
+  <section id="resultado" class="tarjeta" hidden>
+    <div class="acciones" style="justify-content:space-between;align-items:center">
+      <p class="total" id="total"></p>
+      <button id="botonCSV" type="button">Descargar lista (CSV)</button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let invitados = [];
+
+  // Lee cada renglón "Nombre, 4" (también acepta tabulador o punto y coma).
+  function leerLista(texto) {
+    return texto.split('\n')
+      .map((linea) => linea.trim())
+      .filter(Boolean)
+      .map((linea) => {
+        const partes = linea.split(/[,;\t]/);
+        const pases = parseInt(partes.pop(), 10);
+        // Si el último pedazo no es número, entonces todo el renglón es el nombre y vale 1.
+        if (isNaN(pases)) return { nombre: linea, pases: 1 };
+        return { nombre: partes.join(',').trim(), pases: Math.max(1, pases) };
+      });
+  }
+
+  function armarLink(base, inv) {
+    const url = new URL(base);
+    url.searchParams.set('invitado', inv.nombre);
+    url.searchParams.set('pases', inv.pases);
+    return url.toString();
+  }
+
+  $('botonGenerar').addEventListener('click', () => {
+    const base = $('urlBase').value.trim();
+    try { new URL(base); } catch (e) {
+      $('urlBase').focus();
+      $('urlBase').setCustomValidity('Escribe el link completo, empezando con https://');
+      $('urlBase').reportValidity();
+      return;
+    }
+    $('urlBase').setCustomValidity('');
+
+    invitados = leerLista($('listaInvitados').value).map((inv) => ({ ...inv, link: armarLink(base, inv) }));
+    const lista = $('lista');
+    lista.innerHTML = '';
+
+    invitados.forEach((inv) => {
+      const mensaje = $('plantillaMensaje').value
+        .replaceAll('{nombre}', inv.nombre)
+        .replaceAll('{pases}', inv.pases)
+        .replaceAll('{link}', inv.link);
+
+      const fila = document.createElement('div');
+      fila.className = 'fila';
+      fila.innerHTML = `
+        <div><span class="fila-nombre"></span> · <span class="fila-pases"></span></div>
+        <div class="acciones">
+          <button type="button" class="copiar">Copiar link</button>
+          <a class="btn btn-whats" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        </div>
+        <span class="fila-link"></span>`;
+      fila.querySelector('.fila-nombre').textContent = inv.nombre;
+      fila.querySelector('.fila-pases').textContent = inv.pases === 1 ? '1 lugar' : inv.pases + ' lugares';
+      fila.querySelector('.fila-link').textContent = inv.link;
+      fila.querySelector('.btn-whats').href = 'https://wa.me/?text=' + encodeURIComponent(mensaje);
+      fila.querySelector('.copiar').addEventListener('click', async (e) => {
+        await navigator.clipboard.writeText(inv.link);
+        e.target.textContent = 'Copiado ✓';
+        setTimeout(() => (e.target.textContent = 'Copiar link'), 1500);
+      });
+      lista.append(fila);
+    });
+
+    const lugares = invitados.reduce((suma, inv) => suma + inv.pases, 0);
+    $('total').textContent = `${invitados.length} invitaciones · ${lugares} lugares en total`;
+    $('resultado').hidden = invitados.length === 0;
+  });
+
+  // CSV para el organizador (se abre en Excel o Google Sheets).
+  $('botonCSV').addEventListener('click', () => {
+    const comillas = (t) => '"' + String(t).replaceAll('"', '""') + '"';
+    const filas = [['Nombre', 'Lugares', 'Link'], ...invitados.map((i) => [i.nombre, i.pases, i.link])];
+    const csv = '﻿' + filas.map((f) => f.map(comillas).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'pases-invitados.csv';
+    a.click();
+  });
+</script>
+</body>
+</html>

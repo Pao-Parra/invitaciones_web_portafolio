@@ -1,0 +1,444 @@
+/* =====================================================================
+   NUBPY · Plantilla Esencial "Noche"
+   Pensada para XV años y eventos de noche. Cambia los colores en :root
+   ===================================================================== */
+:root {
+  --color-fondo: #141b3a;        /* azul medianoche */
+  --color-fondo-2: #1c2550;      /* un poco más claro, para tarjetas */
+  --color-texto: #eef0fa;
+  --color-suave: #a9b0d0;
+  --color-acento: #e8c872;       /* dorado de estrella */
+  --color-lila: #b9a6e0;
+  --fuente-titulo: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --fuente-texto: 'Jost', 'Segoe UI', sans-serif;
+
+  /* para el formulario de confirmación */
+  --rsvp-texto-activo: #141b3a;
+  --rsvp-color-error: #ffb4ab;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+/* =====================================================================
+   1. PORTADA
+   ===================================================================== */
+.portada {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  overflow: hidden;
+  /* un brillo lila muy suave en el horizonte */
+  background: radial-gradient(120% 60% at 50% 110%, #3a3470 0%, transparent 60%), var(--color-fondo);
+}
+
+.estrellas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portada-contenido {
+  position: relative;          /* para quedar encima del canvas */
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.portada-sub {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  color: var(--color-acento);
+}
+
+.portada-nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(3.6rem, 19vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  /* el nombre brilla como si tuviera luz de luna */
+  background: linear-gradient(180deg, #ffffff 30%, var(--color-lila) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 0.1em 0.1em;
+}
+
+.portada-frase {
+  max-width: 20rem;
+  color: var(--color-suave);
+}
+
+.portada-bajar {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--color-acento);
+  font-size: 2rem;
+  line-height: 1;
+  text-decoration: none;
+  animation: flotar 2.4s ease-in-out infinite;
+}
+@keyframes flotar { 50% { transform: translateY(6px); } }
+
+/* =====================================================================
+   SECCIONES
+   ===================================================================== */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+  padding: 4.5rem 1.25rem;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(2.3rem, 9vw, 3.4rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.seccion-intro { color: var(--color-suave); }
+
+.enlace {
+  background: none;
+  border: 0;
+  color: var(--color-suave);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- 2. Raspa y descubre ---------- */
+.raspa {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--color-fondo-2);
+  border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+}
+
+.raspa-fecha {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.raspa-dia,
+.raspa-mes {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.35rem;
+}
+.raspa-numero {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(5rem, 28vw, 7rem);
+  line-height: 1;
+  color: var(--color-acento);
+}
+
+.raspa-capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;           /* mientras raspa, la página no se mueve */
+  transition: opacity 0.8s ease;
+}
+.raspa.descubierta .raspa-capa { opacity: 0; pointer-events: none; }
+.raspa.descubierta .raspa-numero { animation: aparecer 0.9s cubic-bezier(.2, .8, .2, 1.2); }
+@keyframes aparecer {
+  from { transform: scale(0.6); opacity: 0.3; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ---------- Cuenta regresiva ---------- */
+.cuenta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 26rem);
+  margin-top: 1rem;
+}
+.cuenta div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+.cuenta div + div { border-left: 1px solid color-mix(in srgb, var(--color-texto) 20%, transparent); }
+.cuenta span {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.cuenta small { font-size: 0.8rem; color: var(--color-suave); }
+
+/* ---------- 3. Familia ---------- */
+.dedicatoria {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  max-width: 24rem;
+  line-height: 1.4;
+}
+.familia {
+  display: grid;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+.familia-titulo {
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--color-acento);
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- 4. Programa (línea de tiempo) ---------- */
+.programa {
+  list-style: none;
+  width: min(100%, 24rem);
+  text-align: left;
+  border-left: 1px solid color-mix(in srgb, var(--color-acento) 45%, transparent);
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 1.75rem;
+}
+.programa li { position: relative; }
+.programa li::before {          /* la estrellita de cada hora */
+  content: '✦';
+  position: absolute;
+  left: calc(-1.5rem - 0.42em);
+  top: 0.1rem;
+  color: var(--color-acento);
+  background: var(--color-fondo);
+  line-height: 1.2;
+}
+.programa time {
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  color: var(--color-acento);
+  font-variant-numeric: lining-nums;
+}
+.programa h3 { font-weight: 500; font-size: 1.1rem; }
+.programa p { color: var(--color-suave); }
+
+/* ---------- 5. Galería tipo polaroid que se desliza ---------- */
+.seccion-galeria { max-width: none; padding-left: 0; padding-right: 0; }
+
+.galeria {
+  display: flex;
+  gap: 1.25rem;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1.5rem max(1.25rem, calc((100% - 44rem) / 2));
+  scrollbar-width: none;
+}
+.galeria::-webkit-scrollbar { display: none; }
+.galeria:focus-visible { outline: 2px solid var(--color-acento); outline-offset: -2px; }
+
+.galeria figure {
+  flex: 0 0 min(72vw, 17rem);
+  scroll-snap-align: center;
+  background: #f7f5f0;
+  padding: 0.6rem 0.6rem 0;
+  border-radius: 2px;
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.6);
+  transform: rotate(-2deg);
+}
+.galeria figure:nth-child(even) { transform: rotate(2deg); }
+.galeria img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.galeria figcaption {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  color: #2a2f4a;
+  padding: 0.5rem 0 0.75rem;
+}
+
+/* ---------- 6. Colores reservados ---------- */
+.colores {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.colores li { display: grid; justify-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--color-suave); }
+.colores span {
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--color-texto);
+}
+
+/* ---------- 7. Mapa ---------- */
+.mapa { width: 100%; }
+.mapa iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--color-fondo-2);
+}
+
+.botones,
+.calendario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  background: var(--color-acento);
+  color: var(--color-fondo);
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--color-acento);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.boton-borde { background: transparent; color: var(--color-acento); }
+.boton:focus-visible,
+.enlace:focus-visible,
+.portada-bajar:focus-visible { outline: 2px solid var(--color-texto); outline-offset: 3px; }
+
+.boton-musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-acento);
+  background: color-mix(in srgb, var(--color-fondo) 80%, transparent);
+  color: var(--color-acento);
+  font-size: 1.1rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 2rem 1rem 5rem;
+  font-size: 0.8rem;
+  color: var(--color-suave);
+}
+
+/* =====================================================================
+   PANTALLAS GRANDES
+   ===================================================================== */
+@media (min-width: 720px) {
+  .seccion { padding: 6rem 2rem; }
+  .familia { grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+  /* el programa se acomoda en horizontal */
+  .programa {
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-acento) 45%, transparent);
+    padding: 1.75rem 0 0;
+    text-align: center;
+  }
+  .programa li::before { left: 50%; top: calc(-1.75rem - 0.6em); translate: -50% 0; }
+
+  .galeria { justify-content: safe center; }
+}
+
+/* En pantallas anchas caben las 3 fotos: ya no hace falta el "desliza" */
+@media (min-width: 960px) {
+  .galeria-ayuda { display: none; }
+}
+
+/* ---------- Mesa de regalos ---------- */
+.regalos {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 40rem;
+  margin-top: 0.5rem;
+}
+.regalo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--color-fondo-2);
+  border: 1px solid color-mix(in srgb, var(--color-acento) 35%, transparent);
+}
+.regalo-icono { width: 2.75rem; color: var(--color-acento); }
+.regalo-icono svg { display: block; width: 100%; }
+.regalo h3 {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+.regalo p { color: var(--color-suave); }
+.regalo strong { color: var(--color-texto); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.05em; }
+.regalo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.regalo-botones .boton { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+
+@media (min-width: 720px) {
+  .regalos { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mia &amp; Luis · Nos casamos</title>
+  <meta name="description" content="Invitación a la boda de Mia y Luis, 15 de noviembre de 2026.">
+  <!-- Esta línea avisa al CSS que JavaScript sí funciona (si no, se salta el sobre) -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/confirmacion.css">
+</head>
+<body>
+
+  <!-- 0. EL SOBRE (pantalla de entrada) -->
+  <div class="intro" id="intro">
+    <div class="sobre">
+      <div class="sobre-fondo"></div>
+      <div class="sobre-carta" aria-hidden="true">
+        <span class="sobre-carta-nombres">Mia &amp; Luis</span>
+      </div>
+      <div class="sobre-bolsillo"></div>
+      <div class="sobre-solapa"></div>
+      <button class="sello" id="botonAbrir" type="button" aria-label="Abrir la invitación">
+        <span>M<i>&amp;</i>L</span>
+      </button>
+    </div>
+    <p class="intro-ayuda">Toca el sello para abrir</p>
+  </div>
+
+  <main class="carta" id="carta">
+
+    <!-- 1. ENCABEZADO -->
+    <header class="encabezado">
+      <p class="encabezado-intro">Junto con nuestras familias</p>
+      <h1 class="nombres" tabindex="-1">Mia <span>&amp;</span> Luis</h1>
+      <p class="encabezado-texto">tenemos el gusto de invitarte a celebrar nuestro matrimonio el</p>
+      <p class="fecha-letra">domingo quince de noviembre<br>de dos mil veintiséis</p>
+      <!-- data-fecha: AÑO-MES-DÍA y hora (24 h) del evento -->
+      <p class="cuenta" id="cuenta" data-fecha="2026-11-15T17:00:00">
+        Faltan <b id="cuentaDias">—</b> días, <b id="cuentaHoras">—</b> horas y <b id="cuentaMinutos">—</b> minutos
+      </p>
+    </header>
+
+    <!-- 2. ITINERARIO (es una secuencia, por eso va en línea de tiempo) -->
+    <section class="bloque">
+      <h2 class="bloque-titulo">El día</h2>
+      <ol class="itinerario">
+        <li>
+          <time>17:00</time>
+          <div>
+            <h3>Ceremonia religiosa</h3>
+            <p>Parroquia de San Juan Bautista<br>Plaza Hidalgo 1, Coyoacán, CDMX</p>
+            <a href="URL_DE_GOOGLE_MAPS_CEREMONIA" target="_blank" rel="noopener">Abrir en el mapa</a>
+          </div>
+        </li>
+        <li>
+          <time>19:00</time>
+          <div>
+            <h3>Recepción</h3>
+            <p>Hacienda Los Laureles<br>Camino Real 245, Tlalpan, CDMX</p>
+            <a href="URL_DE_GOOGLE_MAPS_RECEPCION" target="_blank" rel="noopener">Abrir en el mapa</a>
+          </div>
+        </li>
+        <li>
+          <time>21:00</time>
+          <div><h3>Cena</h3></div>
+        </li>
+        <li>
+          <time>22:30</time>
+          <div><h3>Baile</h3><p>Hasta que el cuerpo aguante.</p></div>
+        </li>
+      </ol>
+
+      <!-- Botones para guardar la fecha. Cambia los data-* con los datos del evento -->
+      <div class="calendario"
+           data-titulo="Boda de Mia y Luis"
+           data-inicio="2026-11-15T17:00:00"
+           data-fin="2026-11-16T02:00:00"
+           data-lugar="Hacienda Los Laureles, Camino Real 245, Tlalpan, CDMX">
+        <p>Guárdalo en tu calendario</p>
+        <div class="calendario-botones">
+          <a class="boton boton-borde" data-calendario="google" target="_blank" rel="noopener">Google Calendar</a>
+          <button class="boton boton-borde" type="button" data-calendario="ics">iPhone / Outlook</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOTOS (toca una para pasarla al frente) -->
+    <section class="bloque">
+      <h2 class="bloque-titulo">Nosotros</h2>
+      <div class="fotos" id="fotos">
+        <button type="button" class="foto"><img src="assets/imagenes/foto-1.jpg" alt="Mia y Luis" loading="lazy"></button>
+        <button type="button" class="foto"><img src="assets/imagenes/foto-2.jpg" alt="Mia y Luis" loading="lazy"></button>
+        <button type="button" class="foto"><img src="assets/imagenes/foto-3.jpg" alt="Mia y Luis" loading="lazy"></button>
+      </div>
+      <p class="fotos-ayuda">Toca una foto para pasar a la siguiente</p>
+    </section>
+
+    <!-- 4. DETALLES -->
+    <section class="bloque detalles">
+      <div>
+        <h2 class="bloque-titulo">Vestimenta</h2>
+        <p>Formal. Con cariño te pedimos reservar el color blanco para la novia.</p>
+      </div>
+      <div>
+        <h2 class="bloque-titulo">Regalos</h2>
+        <p>Tu presencia es nuestro mejor regalo. Si deseas obsequiarnos algo:</p>
+        <p class="regalo-tienda">Liverpool · evento 51234567</p>
+        <div class="regalo-botones">
+          <button class="boton boton-borde" type="button" data-copiar="51234567">Copiar número</button>
+          <a class="boton boton-borde" href="URL_DE_LA_MESA_DE_REGALOS" target="_blank" rel="noopener">Ver mesa</a>
+        </div>
+        <p>También tendremos lluvia de sobres el día del evento.</p>
+      </div>
+    </section>
+
+    <!-- 5. MAPA -->
+    <section class="bloque">
+      <h2 class="bloque-titulo">Cómo llegar a la recepción</h2>
+      <div class="mapa">
+        <!-- Google Maps → Compartir → Insertar un mapa → copia solo lo que va en src="..." -->
+        <iframe src="URL_DEL_MAPA_EMBEBIDO" loading="lazy" allowfullscreen title="Mapa de la recepción"></iframe>
+      </div>
+    </section>
+
+    <!-- 6. TARJETA DE RESPUESTA (confirmación)
+         Configura: data-whatsapp, data-hoja y data-evento -->
+    <section class="bloque" id="confirmar">
+      <div class="tarjeta-respuesta">
+        <h2 class="bloque-titulo">Tarjeta de respuesta</h2>
+        <p class="tarjeta-respuesta-fecha">Favor de responder antes del 1 de noviembre</p>
+        <p id="avisoPase" class="rsvp-pase" hidden></p>
+
+        <form id="formConfirmacion" class="rsvp"
+              data-whatsapp=""
+              data-hoja=""
+              data-evento="la boda de Mia y Luis">
+          <label class="rsvp-campo">
+            <span>Nombre completo</span>
+            <input type="text" name="nombre" required autocomplete="name">
+          </label>
+
+          <fieldset class="rsvp-opciones">
+            <legend>¿Nos acompañas?</legend>
+            <div class="rsvp-opciones-botones">
+              <label><input type="radio" name="asistencia" value="si" checked><span>Con gusto asistiré</span></label>
+              <label><input type="radio" name="asistencia" value="no"><span>No podré asistir</span></label>
+            </div>
+          </fieldset>
+
+          <label class="rsvp-campo" id="grupoPersonas">
+            <span>¿Cuántas personas asistirán?</span>
+            <select name="personas" data-max="6"></select>
+          </label>
+
+          <label class="rsvp-campo">
+            <span>Unas palabras para nosotros (opcional)</span>
+            <textarea name="mensaje" rows="3"></textarea>
+          </label>
+
+          <button class="boton" type="submit">Enviar confirmación</button>
+        </form>
+
+        <div id="rsvpGracias" class="rsvp-gracias" tabindex="-1" hidden></div>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <p class="pie-firma">Mia &amp; Luis</p>
+      <p class="pie-marca">Invitación hecha con Nubpy</p>
+    </footer>
+  </main>
+
+  <!-- MÚSICA: pon tu canción en assets/audio/cancion.mp3 (empieza al abrir el sobre) -->
+  <audio id="audioFondo" loop preload="none" src="assets/audio/cancion.mp3"></audio>
+  <button id="botonMusica" class="boton-musica" type="button" aria-label="Pausar música" hidden>❚❚</button>
+
+  <script src="js/principal.js"></script>
+  <script src="js/confirmacion.js"></script>
+</body>
+</html>

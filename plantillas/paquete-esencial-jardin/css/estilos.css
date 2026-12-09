@@ -1,0 +1,472 @@
+/* =====================================================================
+   NUBPY · Plantilla Esencial "Jardín" (XV años)
+   Para cambiar los colores de toda la invitación, cambia solo :root
+   ===================================================================== */
+:root {
+  /* Colores generales */
+  --color-fondo: #fcf8f1;          /* marfil (como papel de acuarela) */
+  --color-texto: #4b3f63;          /* morado oscuro (letras) */
+  --color-suave: #7d7196;          /* textos secundarios */
+  --color-acento: #a27fc4;         /* lila: títulos y botones */
+  --tarjeta: rgba(255, 255, 255, 0.75);
+
+  /* ---- COLORES DE LAS FLORES ----
+     Cada color tiene su tono normal y su "orilla" (un poquito más intenso) */
+  --flor-rosa: #f3b8c8;      --flor-rosa-orilla: #e48fa9;
+  --flor-amarillo: #fbe3a0;  --flor-amarillo-orilla: #f2c766;
+  --flor-durazno: #fbd29a;   --flor-durazno-orilla: #f0ad62;
+  --flor-lila: #dacdf1;      --flor-lila-orilla: #b8a0e0;
+  --flor-azul: #c3dbf4;      --flor-azul-orilla: #90bbe8;
+  --centro-petalo: #fffaf0;  /* el centro de cada pétalo, casi blanco */
+  --estambre: #e3962f;       /* los "hilitos" naranjas del centro */
+  --polen: #c8641f;
+  --corazon: #f2b53e;
+  --tallo: #8fae8d;          /* verde salvia */
+  --hoja: #9fc09d;
+
+  --fuente-titulo: 'Parisienne', cursive;
+  --fuente-texto: 'Quicksand', 'Segoe UI', sans-serif;
+
+  /* para el formulario de confirmación */
+  --rsvp-fondo-campo: #fff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-weight: 500;
+  line-height: 1.7;
+  background: var(--color-fondo);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+/* =====================================================================
+   1. PORTADA CON FLORES
+   ===================================================================== */
+.portada {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding: 0 1.25rem;
+  /* papel marfil con manchitas pastel muy suaves, como acuarela */
+  background:
+    radial-gradient(45% 35% at 15% 18%, rgba(243, 184, 200, 0.28), transparent 70%),
+    radial-gradient(40% 35% at 85% 14%, rgba(218, 205, 241, 0.35), transparent 70%),
+    radial-gradient(40% 30% at 50% 40%, rgba(251, 227, 160, 0.22), transparent 70%),
+    var(--color-fondo);
+}
+
+.portada-texto {
+  position: relative;
+  z-index: 1;
+  margin-top: 14vh;
+  margin-top: 14svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: fit-content;
+  opacity: 0;
+  transform: translateY(18px);
+}
+.florecer .portada-texto { animation: aparecer 1.2s ease 1.7s forwards; }
+
+.portada-sub {
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-suave);
+}
+.portada-nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(4.5rem, 21vw, 9rem);
+  line-height: 1.15;
+  color: #6f5a9c;
+  padding: 0 0.15em;
+}
+.portada-fecha { color: var(--color-suave); letter-spacing: 0.05em; }
+
+/* El jardín: pegado abajo, ocupa el ancho completo */
+.jardin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 68%;         /* en celular las flores suben más para llenar la pantalla */
+}
+
+/* ---------- Las partes de cada flor ---------- */
+.tallo {
+  fill: none;
+  stroke: var(--tallo);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;            /* empieza "sin dibujar" */
+}
+.hoja { fill: var(--hoja); opacity: 0.9; transform: scale(0); }
+.petalo { transform: scale(0); }
+.vena { fill: none; stroke: #fff; stroke-opacity: 0.45; stroke-width: 0.8; }
+.abrir { transform: rotate(-40deg); }
+.centro { transform: scale(0); }
+.estambre { stroke: var(--estambre); stroke-width: 0.9; }
+.polen { fill: var(--polen); }
+.corazon { fill: var(--corazon); }
+.boton-flor { transform: scale(0); }
+.sepalo { fill: var(--tallo); }
+
+/* ---------- La animación (cuando el <body> tiene la clase "florecer") ----------
+   En palabras: primero se dibuja el tallo, luego salen las hojas,
+   después se abren los pétalos uno tras otro mientras la flor gira poquito,
+   y al final aparece el centro. Los botones (flores cerradas) solo crecen.
+   Cada flor espera su propio tiempo (--espera, en js/flores.js).
+   ✏️ Para hacerlo más rápido o lento, cambia los segundos (1.4s, 0.8s...) */
+.florecer .tallo      { animation: dibujarTallo 1.4s ease-out var(--espera) forwards; }
+.florecer .hoja       { animation: crecer 0.8s ease-out calc(var(--espera) + 0.6s + var(--h) * 0.25s) forwards; }
+.florecer .abrir      { animation: girar 1.6s ease-out calc(var(--espera) + 1.15s) forwards; }
+.florecer .petalo     { animation: crecer 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--espera) + 1.15s + var(--p) * 0.09s) forwards; }
+.florecer .centro     { animation: crecer 0.6s ease-out calc(var(--espera) + 1.7s) forwards; }
+.florecer .boton-flor { animation: crecer 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--espera) + 1.2s) forwards; }
+/* Ya abiertas, se mecen suavecito como con el viento (borra esta línea si no lo quieres) */
+.florecer .mecer      { animation: mecer var(--meceo) ease-in-out calc(var(--espera) + 2.6s) infinite alternate; }
+
+@keyframes dibujarTallo { to { stroke-dashoffset: 0; } }
+@keyframes crecer       { to { transform: scale(1); } }
+@keyframes girar        { to { transform: rotate(0deg); } }
+@keyframes mecer {
+  from { transform: rotate(-0.8deg); }
+  to   { transform: rotate(1.2deg); }
+}
+@keyframes aparecer { to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   SECCIONES
+   ===================================================================== */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+}
+
+.titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 10vw, 3.6rem);
+  line-height: 1.2;
+  color: var(--color-acento);
+}
+.subtitulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 7vw, 2.3rem);
+  line-height: 1.2;
+  color: var(--color-acento);
+}
+.etiqueta {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.frase {
+  max-width: 26rem;
+  font-size: 1.1rem;
+  color: var(--color-suave);
+}
+.enlace {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  text-underline-offset: 4px;
+}
+
+/* Aparecer suave al bajar (lo activa el JS) */
+.revelar { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.revelar.visible { opacity: 1; transform: none; }
+
+/* Tarjeta blanca semitransparente */
+.tarjeta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2.25rem 1.5rem;
+  background: var(--tarjeta);
+  border: 1px solid rgba(155, 127, 208, 0.18);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 40px -25px rgba(111, 90, 156, 0.35);
+}
+
+/* ---------- Cuenta regresiva: 4 burbujas de colores ---------- */
+.cuenta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 26rem;
+}
+.cuenta div {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--burbuja) 55%, #fff);
+  border: 2px solid var(--burbuja);
+}
+.cuenta div:nth-child(1) { --burbuja: var(--flor-rosa); }
+.cuenta div:nth-child(2) { --burbuja: var(--flor-azul); }
+.cuenta div:nth-child(3) { --burbuja: var(--flor-lila); }
+.cuenta div:nth-child(4) { --burbuja: var(--flor-amarillo); }
+.cuenta span {
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.cuenta small { font-size: 0.7rem; color: var(--color-suave); }
+
+/* ---------- Dos columnas (padres, misa y recepción) ---------- */
+.dedicatoria {
+  font-size: 1.05rem;
+  color: var(--color-suave);
+  max-width: 22rem;
+}
+.dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.dos-columnas > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.5rem clamp(0.5rem, 3vw, 2rem);
+}
+.dos-columnas.con-linea > div + div { border-left: 1px solid rgba(155, 127, 208, 0.4); }
+
+.hora { font-weight: 600; letter-spacing: 0.1em; }
+.lugar { font-weight: 600; }
+.direccion { font-size: 0.88rem; color: var(--color-suave); }
+
+.mapa { width: 100%; }
+.mapa iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 1.25rem;
+  background: rgba(155, 127, 208, 0.1);
+}
+
+/* ---------- Programa ---------- */
+.programa {
+  list-style: none;
+  width: 100%;
+  max-width: 20rem;
+  text-align: left;
+  display: grid;
+  gap: 0.9rem;
+}
+.programa li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pastel) 45%, #fff);
+}
+.programa li:nth-child(4n+1) { --pastel: var(--flor-rosa); }
+.programa li:nth-child(4n+2) { --pastel: var(--flor-azul); }
+.programa li:nth-child(4n+3) { --pastel: var(--flor-lila); }
+.programa li:nth-child(4n+4) { --pastel: var(--flor-amarillo); }
+.programa time { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Galería (carrusel sencillo) ---------- */
+.seccion-galeria { max-width: none; padding-left: 0; padding-right: 0; }
+.galeria {
+  display: flex;
+  gap: 1.25rem;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 1rem 0;
+  scrollbar-width: none;
+}
+.galeria::-webkit-scrollbar { display: none; }
+.galeria::before,
+.galeria::after {           /* espacios para que la primera y la última también queden al centro */
+  content: '';
+  flex: 0 0 calc(50% - min(34vw, 150px) - 1.25rem);
+}
+.galeria:focus-visible { outline: 2px solid var(--color-acento); outline-offset: -2px; }
+.galeria figure {
+  flex: 0 0 min(68vw, 300px);
+  scroll-snap-align: center;
+  padding: 0.6rem;
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 35px -22px rgba(111, 90, 156, 0.5);
+  opacity: 0.6;
+  transform: scale(0.88);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.galeria figure.activa { opacity: 1; transform: scale(1); }
+.galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1.1rem; }
+
+.galeria-puntos { display: flex; gap: 0.5rem; }
+.galeria-puntos button {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-acento);
+  opacity: 0.35;
+  cursor: pointer;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+.galeria-puntos button.activo { width: 1.4rem; opacity: 1; }
+
+/* ---------- Vestimenta y regalos ---------- */
+.tarjetas { display: grid; gap: 1.5rem; width: 100%; }
+
+.paleta {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+}
+.paleta li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--color-suave);
+}
+.paleta li::before {
+  content: '';
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(155, 127, 208, 0.35);
+}
+
+.regalo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(155, 127, 208, 0.25);
+}
+
+/* ---------- Botones ---------- */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.boton {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  color: #fff;
+  background: var(--color-acento);
+  border: 1.5px solid var(--color-acento);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.boton-borde { background: transparent; color: var(--color-acento); }
+.boton-chico { padding: 0.55rem 1.1rem; font-size: 0.8rem; }
+.boton:focus-visible,
+.enlace:focus-visible { outline: 2px solid var(--color-texto); outline-offset: 3px; }
+
+.boton-musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 0;
+  background: var(--color-acento);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(111, 90, 156, 0.6);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 2rem 1rem 5rem;
+  font-size: 0.8rem;
+  color: var(--color-suave);
+}
+.pie-nombre { font-family: var(--fuente-titulo); font-size: 2.6rem; color: var(--color-acento); }
+
+/* =====================================================================
+   PANTALLAS GRANDES
+   ===================================================================== */
+@media (min-width: 760px) {
+  .seccion { padding: 5.5rem 2rem; }
+  .jardin { height: 60%; }   /* en computadora, un poco más bajitas */
+  .tarjetas { grid-template-columns: 1fr 1fr; align-items: start; }
+  .tarjeta { padding: 3rem 2.5rem; }
+}
+
+/* Pantallas muy angostas: columnas una debajo de otra */
+@media (max-width: 340px) {
+  .dos-columnas { grid-template-columns: 1fr; }
+  .dos-columnas.con-linea > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(155, 127, 208, 0.4);
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+  }
+}
+
+/* Si la persona pidió menos movimiento: flores ya abiertas, sin animación */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .tallo { stroke-dashoffset: 0; }
+  .hoja, .petalo, .centro, .abrir, .boton-flor { transform: none; }
+  .portada-texto, .revelar { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

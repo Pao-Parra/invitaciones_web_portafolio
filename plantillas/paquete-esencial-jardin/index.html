@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camila · Mis XV años</title>
+  <meta name="description" content="Invitación a los XV años de Camila, 5 de diciembre de 2026.">
+  <meta name="theme-color" content="#fcf8f1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/confirmacion.css">
+</head>
+<body>
+
+  <!-- 1. PORTADA: flores de acuarela que crecen y luego aparece el nombre.
+       ✏️ Para cambiar las flores (cuántas, dónde, altura, color): js/flores.js
+       ✏️ Para cambiar los tonos de cada color: css/estilos.css, en :root -->
+  <header class="portada">
+    <div class="portada-texto">
+      <p class="portada-sub">Mis XV años</p>
+      <h1 class="portada-nombre">Camila</h1>
+      <p class="portada-fecha">Sábado 5 de diciembre · 2026</p>
+    </div>
+    <svg class="jardin" id="jardin" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </header>
+
+  <main>
+    <!-- 2. FRASE Y CUENTA REGRESIVA -->
+    <section class="seccion">
+      <p class="frase">Hay momentos que florecen una sola vez en la vida. Me encantaría que estuvieras conmigo en este.</p>
+      <h2 class="titulo">Faltan</h2>
+      <!-- data-fecha: AÑO-MES-DÍA y hora (24 h) del evento -->
+      <div class="cuenta" data-fecha="2026-12-05T18:00:00">
+        <div><span id="dias">00</span><small>días</small></div>
+        <div><span id="horas">00</span><small>horas</small></div>
+        <div><span id="minutos">00</span><small>min</small></div>
+        <div><span id="segundos">00</span><small>seg</small></div>
+      </div>
+    </section>
+
+    <!-- 3. PADRES Y PADRINOS -->
+    <section class="seccion seccion-tarjeta">
+      <div class="tarjeta">
+        <p class="dedicatoria">Con la bendición de Dios y el amor de mis padres</p>
+        <div class="dos-columnas">
+          <div>
+            <h3 class="subtitulo">Mis padres</h3>
+            <p>Laura Méndez Ortiz</p>
+            <p>Roberto Salinas Cruz</p>
+          </div>
+          <div>
+            <h3 class="subtitulo">Mis padrinos</h3>
+            <p>Gabriela Ortiz Ruiz</p>
+            <p>Fernando Méndez Lara</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MISA Y RECEPCIÓN (dos columnas con línea en medio) -->
+    <section class="seccion">
+      <h2 class="titulo">¿Dónde y cuándo?</h2>
+      <div class="dos-columnas con-linea">
+        <div>
+          <h3 class="subtitulo">Misa</h3>
+          <p class="hora">6:00 p. m.</p>
+          <p class="lugar">Parroquia del Sagrado Corazón</p>
+          <p class="direccion">Calle y número, Colonia, Ciudad</p>
+          <a class="enlace" href="URL_DE_GOOGLE_MAPS_MISA" target="_blank" rel="noopener">Ver ubicación</a>
+        </div>
+        <div>
+          <h3 class="subtitulo">Recepción</h3>
+          <p class="hora">8:00 p. m.</p>
+          <p class="lugar">Jardín Las Bugambilias</p>
+          <p class="direccion">Calle y número, Colonia, Ciudad</p>
+          <a class="enlace" href="URL_DE_GOOGLE_MAPS" target="_blank" rel="noopener">Ver ubicación</a>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <!-- Google Maps → Compartir → Insertar un mapa → copia solo lo que va en src="..." -->
+        <iframe src="URL_DEL_MAPA_EMBEBIDO" loading="lazy" allowfullscreen title="Mapa de la recepción"></iframe>
+      </div>
+
+      <!-- Agendar: cambia los data-* con los datos del evento -->
+      <div class="botones calendario"
+           data-titulo="XV años de Camila"
+           data-inicio="2026-12-05T18:00:00"
+           data-fin="2026-12-06T02:00:00"
+           data-lugar="Jardín Las Bugambilias, Calle y número, Ciudad">
+        <a class="boton" href="URL_DE_GOOGLE_MAPS" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="boton boton-borde" data-calendario="google" target="_blank" rel="noopener">Agendar en Google Calendar</a>
+        <button class="boton boton-borde" type="button" data-calendario="ics">Agendar en iPhone / Outlook</button>
+      </div>
+    </section>
+
+    <!-- 5. PROGRAMA (cada <li> es un momento de la noche) -->
+    <section class="seccion">
+      <h2 class="titulo">La noche</h2>
+      <ol class="programa">
+        <li><time>18:00</time><span>Misa de acción de gracias</span></li>
+        <li><time>20:00</time><span>Recepción</span></li>
+        <li><time>21:30</time><span>Vals</span></li>
+        <li><time>22:00</time><span>¡A bailar!</span></li>
+      </ol>
+    </section>
+
+    <!-- 6. GALERÍA (carrusel sencillo: se desliza solo, o con el dedo) -->
+    <section class="seccion seccion-galeria">
+      <h2 class="titulo">Mis momentos</h2>
+      <div class="galeria" id="galeria" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
+        <figure><img src="assets/imagenes/foto-1.jpg" alt="Camila" loading="lazy"></figure>
+        <figure><img src="assets/imagenes/foto-2.jpg" alt="Camila" loading="lazy"></figure>
+        <figure><img src="assets/imagenes/foto-3.jpg" alt="Camila" loading="lazy"></figure>
+      </div>
+      <div class="galeria-puntos" id="galeriaPuntos" aria-hidden="true"></div>
+    </section>
+
+    <!-- 7. VESTIMENTA Y MESA DE REGALOS -->
+    <section class="seccion">
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <h2 class="titulo">Vestimenta</h2>
+          <p class="etiqueta">Formal</p>
+          <p>Estos colores están reservados para la quinceañera:</p>
+          <!-- Cambia cada color en style="--c:..." y su nombre -->
+          <ul class="paleta" aria-label="Colores reservados">
+            <li style="--c:#f2b8cb"><span>Rosa</span></li>
+            <li style="--c:#c7b4e8"><span>Lila</span></li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h2 class="titulo">Mesa de regalos</h2>
+          <p>Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo:</p>
+          <div class="regalo">
+            <p class="etiqueta">Liverpool</p>
+            <p>Número de evento: <strong>51234567</strong></p>
+            <div class="botones">
+              <button class="boton boton-borde boton-chico" type="button" data-copiar="51234567">Copiar número</button>
+              <a class="boton boton-borde boton-chico" href="URL_DE_LA_MESA_DE_REGALOS" target="_blank" rel="noopener">Ver mesa</a>
+            </div>
+          </div>
+          <div class="regalo">
+            <p class="etiqueta">Lluvia de sobres</p>
+            <p>El día del evento habrá un buzón para tus sobres.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONFIRMACIÓN
+         Configura: data-whatsapp, data-hoja y data-evento -->
+    <section class="seccion" id="confirmar">
+      <div class="tarjeta">
+        <h2 class="titulo">¿Me acompañas?</h2>
+        <p>Por favor confirma antes del 20 de noviembre.</p>
+        <p id="avisoPase" class="rsvp-pase" hidden></p>
+
+        <form id="formConfirmacion" class="rsvp"
+              data-whatsapp=""
+              data-hoja=""
+              data-evento="los XV años de Camila">
+          <label class="rsvp-campo">
+            <span>Nombre completo</span>
+            <input type="text" name="nombre" required autocomplete="name">
+          </label>
+
+          <fieldset class="rsvp-opciones">
+            <legend>¿Vas a venir?</legend>
+            <div class="rsvp-opciones-botones">
+              <label><input type="radio" name="asistencia" value="si" checked><span>¡Sí, ahí estaré!</span></label>
+              <label><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+            </div>
+          </fieldset>
+
+          <label class="rsvp-campo" id="grupoPersonas">
+            <span>¿Cuántas personas?</span>
+            <select name="personas" data-max="6"></select>
+          </label>
+
+          <label class="rsvp-campo">
+            <span>Un mensaje para Camila (opcional)</span>
+            <textarea name="mensaje" rows="3"></textarea>
+          </label>
+
+          <button class="boton" type="submit">Enviar confirmación</button>
+        </form>
+
+        <div id="rsvpGracias" class="rsvp-gracias" tabindex="-1" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie-nombre">Camila</p>
+    <p>Invitación hecha con Nubpy</p>
+  </footer>
+
+  <!-- MÚSICA: pon tu canción en assets/audio/cancion.mp3 -->
+  <audio id="audioFondo" loop preload="none" src="assets/audio/cancion.mp3"></audio>
+  <button id="botonMusica" class="boton-musica" type="button" aria-label="Reproducir música">♪</button>
+
+  <script src="js/flores.js"></script>
+  <script src="js/principal.js"></script>
+  <script src="js/confirmacion.js"></script>
+</body>
+</html>

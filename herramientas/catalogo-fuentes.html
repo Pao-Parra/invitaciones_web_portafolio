@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de tipografías · Nubpy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alex+Brush&family=Allura&family=Amatic+SC&family=Bodoni+Moda&family=Cinzel&family=Cinzel+Decorative&family=Comfortaa&family=Cormorant+Garamond&family=DM+Sans&family=Dancing+Script&family=EB+Garamond&family=Fredoka&family=Great+Vibes&family=Imperial+Script&family=Italiana&family=Italianno&family=Josefin+Sans&family=Jost&family=Lato&family=Libre+Baskerville&family=Lora&family=Marcellus&family=Monsieur+La+Doulaise&family=Montserrat&family=Mrs+Saint+Delafield&family=Nunito&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Playfair+Display&family=Poppins&family=Prata&family=Quicksand&family=Raleway&family=Rouge+Script&family=Sacramento&family=Tangerine&family=Work+Sans&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#2f2a3a;--suave:#6f6880;--linea:#e6e1ec;--acento:#8a6cc2;--papel:#fdfbf8;--fondo:#ece8f1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--fondo);color:var(--tinta);font-family:'Montserrat',system-ui,sans-serif}
+.controles{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:center;padding:.9rem 1rem;background:#fff;border-bottom:1px solid var(--linea)}
+.controles label{font-size:.8rem;color:var(--suave);display:flex;gap:.4rem;align-items:center}
+.controles input{font:inherit;font-size:.95rem;padding:.45rem .7rem;border:1px solid var(--linea);border-radius:.5rem;min-width:12rem}
+.controles button{font:inherit;font-size:.8rem;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--acento);background:#fff;color:var(--acento);cursor:pointer}
+.controles button.activo{background:var(--acento);color:#fff}
+.captura .controles{display:none}
+.paginas{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.captura .paginas{gap:0;padding:0}
+.pagina{width:800px;height:1000px;background:var(--papel);padding:40px 48px;display:flex;flex-direction:column;gap:18px;overflow:hidden;box-shadow:0 10px 30px -15px rgba(0,0,0,.25)}
+.captura .pagina{box-shadow:none}
+.encabezado{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);border-bottom:1px solid var(--linea);padding-bottom:10px}
+.tarjeta{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;border-bottom:1px solid var(--linea);padding:6px 0 14px}
+.tarjeta:last-child{border-bottom:0}
+.fila{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nombre{font-weight:600;font-size:16px}
+.etiqueta{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--color-cat);color:#fff}
+.uso{font-size:11px;font-weight:600;color:var(--acento)}
+.grande{line-height:1.15;color:#3b2f52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media{font-size:19px;color:var(--tinta)}
+.abc{font-size:15px;color:var(--suave)}
+.pie-tarjeta{display:flex;justify-content:space-between;gap:1rem;font-size:11px;color:var(--suave)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:#f1edf6;padding:2px 6px;border-radius:4px;color:#4b3b6b}
+.portada-cat{justify-content:center;gap:26px}
+.titulo-cat{font-family:'Playfair Display',serif;font-size:58px;line-height:1.05}
+.titulo-cat span{color:var(--acento);font-style:italic}
+.texto-cat{font-size:15px;line-height:1.7;color:var(--suave);max-width:36rem}
+.pasos{display:grid;gap:12px;font-size:13.5px;line-height:1.6}
+.pasos li{margin-left:1.2rem}
+.pasos code{font-size:11.5px}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px}
+.combo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;border-bottom:1px solid var(--linea);padding-bottom:12px}
+.combo:last-child{border-bottom:0}
+.combo-para{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);font-weight:600}
+.combo-titulo{font-size:40px;line-height:1.15;color:#3b2f52}
+.combo-texto{font-size:14px;line-height:1.6;color:var(--tinta);max-width:34rem}
+.combo-codigo{font-size:11px;color:var(--suave)}
+@page{size:800px 1000px;margin:0}
+@media print{.controles{display:none}body{background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paginas{padding:0;gap:0}.pagina{box-shadow:none;break-after:page}}
+</style>
+</head>
+<body>
+<div class="controles">
+  <label>Texto grande <input id="t1" value="Ana &amp; Luis"></label>
+  <label>Texto mediano <input id="t2" value="Nos casamos · 15 de noviembre de 2026"></label>
+  <span id="filtros"></span>
+  <button class="activo" onclick="window.print()">Guardar como PDF</button>
+</div>
+<div class="paginas" id="paginas"></div>
+<script>
+const DATOS = {"categorias": {"caligrafica": "Caligráfica (para nombres)", "serif": "Serif elegante (para títulos)", "sans": "Sans limpia (para textos)", "decorativa": "Decorativa (para acentos)"}, "fuentes": [{"nombre": "Great Vibes", "cat": "caligrafica", "css": "'Great Vibes', cursive", "uso": "Plantilla Clásica", "ideal": "Bodas clásicas, románticas"}, {"nombre": "Parisienne", "cat": "caligrafica", "css": "'Parisienne', cursive", "uso": "Plantilla Jardín", "ideal": "XV años, estilo dulce"}, {"nombre": "Pinyon Script", "cat": "caligrafica", "css": "'Pinyon Script', cursive", "uso": "Plantilla Sobre", "ideal": "Bodas formales, estilo papelería fina"}, {"nombre": "Allura", "cat": "caligrafica", "css": "'Allura', cursive", "uso": "", "ideal": "Bodas elegantes y ligeras"}, {"nombre": "Alex Brush", "cat": "caligrafica", "css": "'Alex Brush', cursive", "uso": "", "ideal": "Bodas, aniversarios"}, {"nombre": "Dancing Script", "cat": "caligrafica", "css": "'Dancing Script', cursive", "uso": "", "ideal": "Cumpleaños, baby shower, informal"}, {"nombre": "Sacramento", "cat": "caligrafica", "css": "'Sacramento', cursive", "uso": "", "ideal": "Estilo boho, minimalista"}, {"nombre": "Tangerine", "cat": "caligrafica", "css": "'Tangerine', cursive", "uso": "", "ideal": "Muy fina; úsala grande"}, {"nombre": "Italianno", "cat": "caligrafica", "css": "'Italianno', cursive", "uso": "", "ideal": "Bodas, estilo italiano"}, {"nombre": "Petit Formal Script", "cat": "caligrafica", "css": "'Petit Formal Script', cursive", "uso": "", "ideal": "Formal y legible"}, {"nombre": "Mrs Saint Delafield", "cat": "caligrafica", "css": "'Mrs Saint Delafield', cursive", "uso": "", "ideal": "Firma a mano, muy elegante"}, {"nombre": "Monsieur La Doulaise", "cat": "caligrafica", "css": "'Monsieur La Doulaise', cursive", "uso": "", "ideal": "Muy ornamentada; solo nombres cortos"}, {"nombre": "Rouge Script", "cat": "caligrafica", "css": "'Rouge Script', cursive", "uso": "", "ideal": "Clásica, vintage"}, {"nombre": "Imperial Script", "cat": "caligrafica", "css": "'Imperial Script', cursive", "uso": "", "ideal": "Gala, XV años de noche"}, {"nombre": "Playfair Display", "cat": "serif", "css": "'Playfair Display', serif", "uso": "Plantilla Deluxe", "ideal": "Títulos elegantes, moderna"}, {"nombre": "Cormorant Garamond", "cat": "serif", "css": "'Cormorant Garamond', serif", "uso": "Plantilla Sobre", "ideal": "Textos largos elegantes"}, {"nombre": "Bodoni Moda", "cat": "serif", "css": "'Bodoni Moda', serif", "uso": "Plantilla Noche", "ideal": "Glamour, alto contraste"}, {"nombre": "Cinzel", "cat": "serif", "css": "'Cinzel', serif", "uso": "", "ideal": "Solo mayúsculas, estilo romano"}, {"nombre": "Italiana", "cat": "serif", "css": "'Italiana', serif", "uso": "", "ideal": "Delgada y fina, moda"}, {"nombre": "Marcellus", "cat": "serif", "css": "'Marcellus', serif", "uso": "", "ideal": "Clásica con un toque moderno"}, {"nombre": "Libre Baskerville", "cat": "serif", "css": "'Libre Baskerville', serif", "uso": "", "ideal": "Tradicional, muy legible"}, {"nombre": "EB Garamond", "cat": "serif", "css": "'EB Garamond', serif", "uso": "", "ideal": "Libro antiguo, romántico"}, {"nombre": "Prata", "cat": "serif", "css": "'Prata', serif", "uso": "", "ideal": "Títulos con carácter"}, {"nombre": "Lora", "cat": "serif", "css": "'Lora', serif", "uso": "", "ideal": "Texto cálido y legible"}, {"nombre": "Montserrat", "cat": "sans", "css": "'Montserrat', sans-serif", "uso": "Clásica y Deluxe", "ideal": "Moderna, va con todo"}, {"nombre": "Jost", "cat": "sans", "css": "'Jost', sans-serif", "uso": "Plantilla Noche", "ideal": "Geométrica y elegante"}, {"nombre": "Quicksand", "cat": "sans", "css": "'Quicksand', sans-serif", "uso": "Plantilla Jardín", "ideal": "Redondita, juvenil"}, {"nombre": "Poppins", "cat": "sans", "css": "'Poppins', sans-serif", "uso": "", "ideal": "Eventos empresariales"}, {"nombre": "Raleway", "cat": "sans", "css": "'Raleway', sans-serif", "uso": "", "ideal": "Delgada y elegante"}, {"nombre": "Lato", "cat": "sans", "css": "'Lato', sans-serif", "uso": "", "ideal": "Neutra y muy legible"}, {"nombre": "Nunito", "cat": "sans", "css": "'Nunito', sans-serif", "uso": "", "ideal": "Amable, baby shower"}, {"nombre": "Josefin Sans", "cat": "sans", "css": "'Josefin Sans', sans-serif", "uso": "", "ideal": "Vintage moderno"}, {"nombre": "DM Sans", "cat": "sans", "css": "'DM Sans', sans-serif", "uso": "", "ideal": "Limpia, corporativa"}, {"nombre": "Work Sans", "cat": "sans", "css": "'Work Sans', sans-serif", "uso": "", "ideal": "Sencilla y clara"}, {"nombre": "Cinzel Decorative", "cat": "decorativa", "css": "'Cinzel Decorative', serif", "uso": "", "ideal": "Iniciales, monogramas"}, {"nombre": "Abril Fatface", "cat": "decorativa", "css": "'Abril Fatface', serif", "uso": "", "ideal": "Títulos grandes con fuerza"}, {"nombre": "Yeseva One", "cat": "decorativa", "css": "'Yeseva One', serif", "uso": "", "ideal": "Femenina y llamativa"}, {"nombre": "Fredoka", "cat": "decorativa", "css": "'Fredoka', sans-serif", "uso": "", "ideal": "Fiestas infantiles"}, {"nombre": "Comfortaa", "cat": "decorativa", "css": "'Comfortaa', sans-serif", "uso": "", "ideal": "Divertida, redondeada"}, {"nombre": "Amatic SC", "cat": "decorativa", "css": "'Amatic SC', sans-serif", "uso": "", "ideal": "Hecho a mano, rústico"}], "combinaciones": [{"titulo": "Great Vibes", "texto": "Montserrat", "para": "Boda clásica"}, {"titulo": "Pinyon Script", "texto": "Cormorant Garamond", "para": "Boda formal"}, {"titulo": "Playfair Display", "texto": "Montserrat", "para": "Boda moderna / Deluxe"}, {"titulo": "Bodoni Moda", "texto": "Jost", "para": "XV años de noche"}, {"titulo": "Parisienne", "texto": "Quicksand", "para": "XV años floral"}, {"titulo": "Italiana", "texto": "Raleway", "para": "Boda minimalista"}, {"titulo": "Sacramento", "texto": "Josefin Sans", "para": "Boda boho"}, {"titulo": "Poppins", "texto": "DM Sans", "para": "Evento empresarial"}]};
+const COLOR_CAT = {caligrafica:'#c2709a', serif:'#7a6cc2', sans:'#4f8fae', decorativa:'#c08a3e'};
+const TAM = {caligrafica:54, serif:42, sans:36, decorativa:42};
+const POR_PAGINA = 3, COMBOS_POR_PAGINA = 4;
+if (location.search.includes('captura')) document.body.classList.add('captura');
+const cont = document.getElementById('paginas');
+let filtro = 'todas';
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fam = n => n.replace(/ /g,'+');
+
+function pagina(n, total, seccion, interior, extra=''){
+  return `<section class="pagina ${extra}"><div class="encabezado"><span>Catálogo de tipografías · Nubpy</span><span>${seccion} · ${n}/${total}</span></div>${interior}</section>`;
+}
+function tarjeta(f){
+  const t1 = esc(document.getElementById('t1').value), t2 = esc(document.getElementById('t2').value);
+  return `<article class="tarjeta">
+    <div class="fila"><span class="nombre">${f.nombre}</span>
+      <span style="display:flex;gap:8px;align-items:center">${f.uso?`<span class="uso">★ ${f.uso}</span>`:''}<span class="etiqueta" style="--color-cat:${COLOR_CAT[f.cat]}">${DATOS.categorias[f.cat].split(' (')[0]}</span></span></div>
+    <div class="grande" style="font-family:${f.css};font-size:${TAM[f.cat]}px">${t1}</div>
+    <div class="media" style="font-family:${f.css}">${t2}</div>
+    <div class="abc" style="font-family:${f.css}">Aa Bb Cc Dd Ee Ññ Ff Gg · 1 2 3 4 5 · ¿? ¡!</div>
+    <div class="pie-tarjeta"><span>Ideal para: ${f.ideal}</span><code>font-family: ${f.css};</code></div>
+  </article>`;
+}
+function dibujar(){
+  const lista = DATOS.fuentes.filter(f => filtro==='todas' || f.cat===filtro);
+  const paginasF = [];
+  for (let i=0;i<lista.length;i+=POR_PAGINA) paginasF.push(lista.slice(i,i+POR_PAGINA));
+  const paginasC = [];
+  for (let i=0;i<DATOS.combinaciones.length;i+=COMBOS_POR_PAGINA) paginasC.push(DATOS.combinaciones.slice(i,i+COMBOS_POR_PAGINA));
+  const total = 1 + paginasF.length + (filtro==='todas'?paginasC.length:0);
+  let html = '', n = 1;
+  const conteo = Object.keys(DATOS.categorias).map(c=>`<span class="etiqueta" style="--color-cat:${COLOR_CAT[c]}">${DATOS.categorias[c]} · ${DATOS.fuentes.filter(f=>f.cat===c).length}</span>`).join('');
+  html += pagina(n++, total, 'Inicio', `
+    <div class="portada-cat" style="flex:1;display:flex;flex-direction:column">
+      <h1 class="titulo-cat">Catálogo de<br><span>tipografías</span></h1>
+      <p class="texto-cat">${DATOS.fuentes.length} fuentes gratuitas de Google Fonts escogidas para invitaciones, y ${DATOS.combinaciones.length} combinaciones que funcionan bien juntas. Las marcadas con ★ ya las usas en tus plantillas.</p>
+      <div class="leyenda">${conteo}</div>
+      <div><p class="nombre" style="margin-bottom:8px">Cómo usar una fuente en tu plantilla</p>
+      <ol class="pasos">
+        <li>En el <code>&lt;head&gt;</code> del <code>index.html</code>, cambia el nombre en el link de Google Fonts:<br><code>family=Great+Vibes&amp;family=Montserrat:wght@300;400;600</code><br>(los espacios del nombre se escriben con <code>+</code>)</li>
+        <li>En <code>css/estilos.css</code>, dentro de <code>:root</code>, cambia la variable:<br><code>--fuente-titulo: 'Great Vibes', cursive;</code></li>
+        <li>Guarda y recarga la invitación con <code>Ctrl + F5</code>.</li>
+      </ol></div>
+      <p class="texto-cat" style="font-size:13px">Regla de oro: usa máximo 2 fuentes por invitación, una para títulos y otra para textos. Las caligráficas solo para nombres y títulos, nunca para párrafos.</p>
+    </div>`);
+  paginasF.forEach(grupo => {
+    const cat = DATOS.categorias[grupo[0].cat].split(' (')[0];
+    html += pagina(n++, total, cat, grupo.map(tarjeta).join(''));
+  });
+  if (filtro==='todas') paginasC.forEach(grupo => {
+    html += pagina(n++, total, 'Combinaciones', grupo.map(c => {
+      const ft = DATOS.fuentes.find(f=>f.nombre===c.titulo), fx = DATOS.fuentes.find(f=>f.nombre===c.texto);
+      return `<article class="combo"><span class="combo-para">${c.para}</span>
+        <div class="combo-titulo" style="font-family:${ft.css}">${esc(document.getElementById('t1').value)}</div>
+        <p class="combo-texto" style="font-family:${fx.css}">Tenemos el gusto de invitarte a celebrar con nosotros este día tan especial. Tu presencia hará que sea inolvidable.</p>
+        <span class="combo-codigo">Títulos: <code>${c.titulo}</code> · Textos: <code>${c.texto}</code> · Link: <code>family=${fam(c.titulo)}&amp;family=${fam(c.texto)}</code></span></article>`;
+    }).join(''));
+  });
+  cont.innerHTML = html;
+}
+// Botones para filtrar por tipo
+const filtros = document.getElementById('filtros');
+[['todas','Todas'],...Object.entries(DATOS.categorias).map(([k,v])=>[k,v.split(' (')[0]])].forEach(([k,v])=>{
+  const b=document.createElement('button'); b.textContent=v; if(k==='todas') b.classList.add('activo');
+  b.onclick=()=>{filtro=k;[...filtros.children].forEach(x=>x.classList.toggle('activo',x===b));dibujar();};
+  filtros.append(b);
+});
+document.getElementById('t1').oninput = dibujar;
+document.getElementById('t2').oninput = dibujar;
+dibujar();
+</script>
+</body>
+</html>

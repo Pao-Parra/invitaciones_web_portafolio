@@ -1,0 +1,543 @@
+:root {
+  --color-fondo: #f6efe6;
+  --color-fondo-alterno: #ece1d3;
+  --color-texto: #3b2f2f;
+  --color-acento: #b08968;
+  --fuente-titulo: 'Great Vibes', cursive;
+  --fuente-texto: 'Montserrat', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  min-height: 100vh;
+  min-height: 100svh; /* en celular no se corta por la barra del navegador */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
+
+   /* Fondo con imagen */
+  background-image: url('../assets/imagenes/portada.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.portada-etiqueta,
+.portada-fecha {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 300;
+  font-size: 0.9rem;
+}
+
+.portada-nombres {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 400;
+  color: var(--color-acento);
+  line-height: 1;
+}
+
+/* =====================================================================
+   ANIMACIÓN DE LA PORTADA: los nombres se escriben con pluma dorada
+   (el dibujo lo arma js/portada.js; aquí se decide cómo se mueve)
+   ✏️ Para hacerlo más lento o rápido, cambia:
+      0.16s → tiempo entre una letra y la siguiente
+      1.1s  → cuánto tarda en trazarse cada letra
+   ===================================================================== */
+.portada { position: relative; }
+
+/* Texto escondido pero que sí leen Google y los lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.firma {
+  display: block;
+  width: min(88vw, 44rem);
+  height: auto;
+  overflow: visible;
+}
+.firma text {
+  font-family: var(--fuente-titulo);
+  font-size: 120px;
+  fill: var(--color-acento);
+  fill-opacity: 0;                 /* empieza sin relleno… */
+  stroke: var(--color-acento);
+  stroke-width: 1.4;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;          /* …y sin trazo */
+}
+.firma .firma-y { font-size: 90px; }
+
+/* Cada letra se traza y luego se rellena, una después de otra (--i es su turno) */
+.escribir .firma tspan {
+  animation:
+    trazar 1.1s ease-in-out calc(var(--i) * 0.16s) forwards,
+    rellenar 0.7s ease calc(var(--i) * 0.16s + 0.85s) forwards;
+}
+@keyframes trazar   { to { stroke-dashoffset: 0; } }
+@keyframes rellenar { to { fill-opacity: 1; } }
+
+/* Lo demás aparece cuando ya se escribieron los nombres */
+.portada-etiqueta,
+.portada-fecha { opacity: 0; transform: translateY(10px); }
+.escribir .portada-etiqueta,
+.escribir .portada-fecha {
+  animation: aparecerPortada 0.9s ease calc(var(--letras) * 0.16s + 0.9s) forwards;
+}
+.escribir .portada-fecha { animation-delay: calc(var(--letras) * 0.16s + 1.2s); }
+@keyframes aparecerPortada { to { opacity: 1; transform: none; } }
+
+/* Línea fina debajo de los nombres: crece del centro hacia los lados */
+.portada-linea {
+  display: block;
+  width: 7rem;
+  height: 1px;
+  background: var(--color-acento);
+  transform: scaleX(0);
+}
+.escribir .portada-linea { animation: crecerLinea 1s ease calc(var(--letras) * 0.16s + 0.6s) forwards; }
+@keyframes crecerLinea { to { transform: scaleX(1); } }
+
+/* Marco fino alrededor de la portada: se dibuja como con lápiz */
+.marco {
+  position: absolute;
+  inset: 1.1rem;
+  width: calc(100% - 2.2rem);
+  height: calc(100% - 2.2rem);
+  overflow: visible;
+  pointer-events: none;
+}
+.marco rect {
+  fill: none;
+  stroke: var(--color-acento);
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.escribir .marco rect { animation: trazar 2.4s ease-in-out calc(var(--letras) * 0.16s + 0.3s) forwards; }
+
+/* Si la persona pidió menos movimiento: todo ya escrito, sin animación */
+@media (prefers-reduced-motion: reduce) {
+  .firma text { fill-opacity: 1; stroke-dashoffset: 0; }
+  .marco rect { stroke-dashoffset: 0; }
+  .portada-etiqueta, .portada-fecha { opacity: 1; transform: none; }
+  .portada-linea { transform: none; }
+  .escribir .firma tspan, .escribir .marco rect, .escribir .portada-linea,
+  .escribir .portada-etiqueta, .escribir .portada-fecha { animation: none; }
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 4rem 1.5rem;
+}
+
+.seccion-alterna {
+  background: var(--color-fondo-alterno);
+}
+
+.seccion-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 400;
+  color: var(--color-acento);
+}
+
+.seccion-destacado {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Cuenta regresiva ---------- */
+.cuenta-regresiva {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.cuenta-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.25rem;
+  border: 1px solid var(--color-acento);
+  border-radius: 0.5rem;
+}
+
+.cuenta-bloque span {
+  font-size: clamp(1.5rem, 7vw, 2.25rem);
+  font-weight: 600;
+}
+
+.cuenta-bloque small {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.65rem;
+}
+
+/* ---------- Carrusel ---------- */
+.carrusel {
+  --swiper-theme-color: var(--color-acento);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.carrusel img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+/* ---------- Mapa y formulario ---------- */
+.mapa,
+.formulario {
+  width: 100%;
+  max-width: 600px;
+}
+
+.mapa iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.formulario iframe {
+  width: 100%;
+  height: 700px;
+  border: 0;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  background: var(--color-acento);
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.boton-musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-acento);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 768px) {
+  .seccion {
+    padding: 6rem 2rem;
+  }
+
+  .mapa iframe {
+    height: 380px;
+  }
+
+  
+}
+
+
+/* ---------- Vestimenta y mesa de regalos ---------- */
+.detalles {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2.25rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-acento) 5%, transparent);
+}
+
+.detalle-icono {
+  width: 3rem;
+  color: var(--color-acento);
+}
+.detalle-icono svg { display: block; width: 100%; }
+
+.detalle-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.detalle-etiqueta {
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.detalle p { max-width: 26rem; }
+
+/* Circulitos de colores sugeridos */
+.paleta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.paleta li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+}
+.paleta li::before {
+  content: '';
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid color-mix(in srgb, var(--color-acento) 70%, transparent);
+}
+
+/* Cada opción de regalo */
+.regalo {
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.1rem 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-acento) 30%, transparent);
+}
+
+.regalo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.boton-copiar {
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+}
+.boton-copiar:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.boton-copiar:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
+
+/* En pantallas grandes, las dos tarjetas lado a lado */
+@media (min-width: 768px) {
+  .detalles {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+
+/* ---------- Ceremonia y celebración: dos columnas con línea en medio ---------- */
+.eventos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* minmax(0, …) = que nunca se salgan de la pantalla */
+  width: 100%;
+  max-width: 760px;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.evento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem clamp(0.6rem, 3vw, 2.5rem);
+  overflow-wrap: anywhere;   /* si una palabra es muy larga, se parte en vez de salirse */
+}
+
+/* La línea en medio: un borde a la izquierda de la segunda columna */
+.evento + .evento {
+  border-left: 1px solid color-mix(in srgb, var(--color-acento) 55%, transparent);
+}
+
+.evento-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 7vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.evento-hora {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.evento-lugar {
+  font-weight: 600;
+}
+
+.evento-direccion {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.evento-link {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+/* Botones de abajo del mapa */
+.ubicacion-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ubicacion-botones .boton {
+  border: 1px solid transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ubicacion-botones .boton-borde {
+  background: transparent;
+  color: var(--color-acento);
+  border-color: currentColor;
+}
+
+/* Pantallas muy angostas: una columna arriba de la otra, con la línea en medio acostada */
+@media (max-width: 340px) {
+  .eventos { grid-template-columns: 1fr; }
+  .evento + .evento {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-acento) 55%, transparent);
+    padding-top: 1.25rem;
+    margin-top: 0.75rem;
+  }
+}
+
+/* ---------- Itinerario ---------- */
+.itinerario {
+  list-style: none;
+  width: 100%;
+  max-width: 22rem;
+  text-align: left;
+  border-left: 1px solid color-mix(in srgb, var(--color-acento) 60%, transparent);
+  padding-left: 1.6rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.itinerario li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.itinerario li::before {           /* el puntito de cada momento */
+  content: '';
+  position: absolute;
+  left: calc(-1.6rem - 5px);
+  top: 0.55rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-fondo);
+  border: 1.5px solid var(--color-acento);
+}
+.itinerario time {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+.itinerario span {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* En computadora el itinerario va en horizontal */
+@media (min-width: 768px) {
+  .itinerario {
+    max-width: 900px;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 1rem;
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-acento) 60%, transparent);
+    padding: 1.6rem 0 0;
+    text-align: center;
+  }
+  .itinerario li::before { left: 50%; top: calc(-1.6rem - 5px); translate: -50% 0; }
+}

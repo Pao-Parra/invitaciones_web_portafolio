@@ -1,0 +1,138 @@
+/* =====================================================================
+   NUBPY · Estilos del formulario de confirmación
+   Toma los colores de la plantilla (--color-acento, --color-texto),
+   así que se ve bien en las 3 sin cambiar nada.
+   Puedes ajustar --rsvp-fondo-campo en cada plantilla si hace falta.
+   ===================================================================== */
+
+.rsvp {
+  --rsvp-fondo-campo: color-mix(in srgb, currentColor 6%, transparent);
+  width: 100%;
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.rsvp[hidden],
+.rsvp-gracias[hidden],
+.rsvp-pase[hidden],
+.rsvp-campo[hidden] { display: none; }
+
+.rsvp-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.rsvp-campo > span,
+.rsvp-opciones legend {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.rsvp input[type="text"],
+.rsvp select,
+.rsvp textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem; /* 16px: así el iPhone no hace zoom al tocar el campo */
+  color: inherit;
+  background: var(--rsvp-fondo-campo);
+  border: 1px solid color-mix(in srgb, var(--color-acento) 60%, transparent);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.rsvp select option { color: #222; }
+
+.rsvp textarea { resize: vertical; min-height: 5rem; }
+
+.rsvp input:focus-visible,
+.rsvp select:focus-visible,
+.rsvp textarea:focus-visible,
+.rsvp button:focus-visible,
+.rsvp-opciones input:focus-visible + span {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Opciones Sí / No como dos botones grandes, fáciles de tocar */
+.rsvp-opciones { border: 0; min-width: 0; }
+.rsvp-opciones legend { margin-bottom: 0.4rem; padding: 0; }
+.rsvp-opciones-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.rsvp-opciones label { position: relative; display: flex; }
+.rsvp-opciones input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.rsvp-opciones span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.8rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-acento) 60%, transparent);
+  border-radius: 0.5rem;
+  transition: background 0.2s, color 0.2s;
+}
+.rsvp-opciones input:checked + span {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--rsvp-texto-activo, #fff);
+}
+
+.rsvp .boton { align-self: center; border: 0; cursor: pointer; font: inherit; }
+.rsvp .boton:disabled { opacity: 0.6; cursor: wait; }
+
+.rsvp-pase {
+  max-width: 30rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--color-acento);
+  border-radius: 0.5rem;
+  line-height: 1.5;
+}
+.rsvp-pase strong { font-size: 1.15em; }
+
+.rsvp-gracias {
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  outline: none;
+}
+.rsvp-gracias-titulo {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-acento);
+}
+
+.boton-whats { background: #1f8f4e; color: #fff; }
+
+.rsvp-cambiar {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.rsvp-error {
+  font-size: 0.9rem;
+  color: var(--rsvp-color-error, #b3261e);
+  text-align: center;
+}
+.rsvp-error .boton { margin-top: 0.5rem; }
