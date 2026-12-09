@@ -10,10 +10,10 @@ La idea es que una invitación se sienta como un detalle especial y no como una 
 
 | Demo | Qué tiene de especial |
 |---|---|
-| [Boda](https://pao-parra.github.io/invitaciones_web-portafolio/demos/paquete-esencial-boda/) | Galería de fotos, música de fondo y ubicación en Google Maps. |
-| [Boda con sobre](https://pao-parra.github.io/invitaciones_web-portafolio/demos/paquete-esencial-boda-sobre/) | Animación de apertura de sobre antes de mostrar la invitación. |
-| [XV años](https://pao-parra.github.io/invitaciones_web-portafolio/demos/paquete-esencial-xva%C3%B1os/) | Tarjeta de "raspa y descubre" para revelar la fecha. |
-| [Evento empresarial](https://pao-parra.github.io/invitaciones_web-portafolio/demos/paquete-esencial-eventoempresarial/) | Estilo formal con video y cuenta regresiva. |
+| [Boda](https://pao-parra.github.io/invitaciones_web_portafolio/demos/paquete-esencial-boda/) | Galería de fotos, música de fondo y ubicación en Google Maps. |
+| [Boda con sobre](https://pao-parra.github.io/invitaciones_web_portafolio/demos/paquete-esencial-boda-sobre/) | Animación de apertura de sobre antes de mostrar la invitación. |
+| [XV años](https://pao-parra.github.io/invitaciones_web_portafolio/demos/paquete-esencial-xva%C3%B1os/) | Tarjeta de "raspa y descubre" para revelar la fecha. |
+| [Evento empresarial](https://pao-parra.github.io/invitaciones_web_portafolio/demos/paquete-esencial-eventoempresarial/) | Estilo formal con video y cuenta regresiva. |
 
 Los demos están pensados primero para celular, que es donde la mayoría de los invitados los abre.
 
