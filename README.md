@@ -60,7 +60,7 @@ herramientas/   Catálogo de tipografías y generador de pases personalizados
 
 ## Sobre Nubpy
 
-Al final de cada invitación aparece "Hecha con Nubpy". **Nubpy es mi marca propia**: el nombre con el que planeo ofrecer invitaciones web como freelance, para que el producto tenga su propia identidad. Todo el diseño y el desarrollo que ves aquí es mío.
+Al final de cada invitación aparece "Hecha con Nubpy". **Nubpy es mi marca propia**: el nombre con el que planeo ofrecer invitaciones web como freelance, para que el producto tenga su propia identidad. Nubpy no es una empresa aparte: detrás de la marca estoy yo.
 
 ## Autora
 
