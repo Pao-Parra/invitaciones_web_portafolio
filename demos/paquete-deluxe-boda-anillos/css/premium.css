@@ -1,0 +1,113 @@
+/* =====================================================================
+   NUBPY · Plantillas Deluxe de la familia "Anillos" · EFECTOS PREMIUM
+   Todo se mueve SOLO al hacer scroll (si el invitado no baja, no pasa nada).
+     1. Escena tipo iPhone: texto gigante que cruza, teléfono que se acerca
+        y datos que aparecen uno por uno.
+     2. Aura de luz detrás del Wrapped (sigue al mouse fuera de la tarjeta;
+        en cel se mueve al bajar).
+     3. Itinerario como línea del tiempo que se llena al bajar.
+   Colores: cámbialos en :root de css/estilos.css (aquí se reutilizan).
+   ===================================================================== */
+:root {
+  --c-oscuro: rgb(var(--color-sombra));
+  --c-acento: var(--color-acento);
+  --c-fondo: #fbf6ef;
+  --c-detalle: var(--oro-3, #f7e3a3);
+  --f-titulo: var(--fuente-titulo);
+  --f-nombres: var(--fuente-titulo);
+}
+/* --- 1. Escena tipo iPhone --- */
+.nb-escena { --p: 0; position: relative; height: 260vh; color: #fff; width: 100%; }
+.nb-escena-fija { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: rgba(var(--color-sombra), .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.nb-escena-gigante { position: absolute; left: 0; top: 50%; margin: 0; white-space: nowrap; font-family: var(--f-titulo); font-style: italic; line-height: .9;
+  font-size: clamp(5rem, 18vw, 16rem); color: var(--c-acento); opacity: calc(1 - max(0, var(--p) - .45) * 4);
+  transform: translate(calc(100vw - var(--p) * 230vw), -50%); will-change: transform; }
+.nb-escena-tel { /* Marco tipo ARCO (ventana de capilla), no teléfono */
+  position: relative; z-index: 2; width: min(17rem, 62vw); aspect-ratio: 3 / 5; border-radius: 999px 999px 1.4rem 1.4rem; padding: .5rem;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 50px 90px -40px rgb(0 0 0 / .75);
+  --acerca: min(1, var(--p) / .45); --lado: clamp(0, (var(--p) - .45) / .25, 1);
+  transform: translateX(calc(var(--lado) * -22vw)) scale(calc(.55 + var(--acerca) * .45)) rotate(calc((1 - var(--acerca)) * -8deg)); will-change: transform; }
+.nb-escena-pantalla { width: 100%; height: 100%; border-radius: 999px 999px 1rem 1rem; overflow: hidden; position: relative; }
+.nb-escena-pantalla img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - var(--acerca) * .25)); }
+.nb-escena-pantalla::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / .45)); pointer-events: none; }
+.nb-escena-nombre { z-index: 1; }
+.nb-escena-nombre { position: absolute; inset: auto 0 10%; margin: 0; text-align: center; font-family: var(--f-titulo); font-style: italic; font-size: 2.2rem; text-shadow: 0 2px 18px rgb(0 0 0 / .6); }
+/* Momentos 01/02/03 (Pao, 17-dic: "se siente vacío"): ahora son tarjetitas
+   de vidrio con icono, número fino, título en la letra de los nombres,
+   una frase y la hora tomada del itinerario. Aparecen una por una al bajar. */
+.nb-escena-datos { list-style: none; margin: 0; padding: 0; position: absolute; z-index: 3; right: 7vw; top: 50%; translate: 0 -50%; display: grid; gap: 1rem; width: min(26rem, 40vw); text-align: left; }
+.nb-escena-datos li { --ver: clamp(0, (var(--p) - .55 - var(--k) * .12) * 7, 1); opacity: var(--ver); transform: translateY(calc((1 - var(--ver)) * 40px)); filter: blur(calc((1 - var(--ver)) * 8px));
+  display: grid; grid-template-columns: 3.4rem 1fr auto; grid-template-rows: auto auto auto; column-gap: 1rem; align-items: center;
+  padding: 1rem 1.2rem; border-radius: 1.4rem; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .13);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 24px 50px -30px rgb(0 0 0 / .8); }
+.nb-escena-icono { grid-row: 1 / 4; width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; font-style: normal;
+  color: var(--escena-acento, var(--c-acento)); background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / .16), transparent 70%); border: 1px solid color-mix(in srgb, var(--escena-acento, var(--c-acento)) 55%, transparent); }
+.nb-escena-icono svg { width: 1.9rem; height: 1.9rem; stroke-width: 1.6; }
+.nb-escena-datos b { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; font-family: var(--f-titulo); font-size: .78rem; font-weight: 400; letter-spacing: .3em; color: var(--escena-acento, var(--c-acento)); line-height: 1; }
+.nb-escena-datos strong { grid-column: 2; grid-row: 1; font-family: var(--f-nombres, cursive); font-weight: 400; font-size: clamp(1.7rem, 1.2rem + 1.2vw, 2.3rem); line-height: 1.05; }
+.nb-escena-datos span { grid-column: 2 / 4; grid-row: 2; opacity: .85; font-size: .92rem; }
+.nb-escena-hora { grid-column: 2 / 4; grid-row: 3; justify-self: start; display: inline-flex; align-items: center; gap: .35rem; margin-top: .45rem; padding: .28rem .7rem .28rem .45rem; border-radius: 99px;
+  font-style: normal; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-family: var(--f-titulo);
+  background: color-mix(in srgb, var(--escena-acento, var(--c-acento)) 20%, transparent); color: #fff; }
+.nb-escena-hora svg { width: 1rem; height: 1rem; stroke-width: 2.4; color: var(--escena-acento, var(--c-acento)); }
+@media (max-width: 760px) {
+  /* En cel el arco sube y los momentos aparecen debajo, uno encima del otro */
+  .nb-escena-tel { width: min(12rem, 52vw); transform: translateY(calc(var(--lado) * -25svh)) scale(calc(.55 + var(--acerca) * .45 - var(--lado) * .3)) rotate(calc((1 - var(--acerca)) * -8deg)); }
+  .nb-escena-datos { right: auto; left: 50%; top: auto; bottom: max(5svh, 4.8rem); translate: -50% 0; width: min(92vw, 24rem); gap: .55rem; } /* deja libre el botón de música */
+  .nb-escena-datos li { grid-template-columns: 2.6rem 1fr auto; grid-template-rows: auto auto; padding: .65rem .9rem; border-radius: 1.1rem; column-gap: .75rem; }
+  .nb-escena-icono { grid-row: 1 / 3; width: 2.6rem; height: 2.6rem; } .nb-escena-icono svg { width: 1.45rem; height: 1.45rem; }
+  .nb-escena-datos strong { font-size: 1.8rem; }
+  .nb-escena-datos span { display: none; }
+  .nb-escena-hora { grid-column: 3; grid-row: 2; justify-self: end; margin: 0; font-size: .64rem; }
+  .nb-escena-datos b { font-size: .68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { .nb-escena { --p: 1 !important; } }
+/* --- 2. Aura detrás del Wrapped --- */
+.nb-wrapped-sec { position: relative; overflow: hidden; isolation: isolate; }
+.nb-wr-aura { --ax: 50%; --ay: 50%; --giro: 0deg; position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+.nb-wr-aura::before, .nb-wr-aura::after { content: ""; position: absolute; width: 70vmax; aspect-ratio: 1; left: var(--ax); top: var(--ay); translate: -50% -50%; border-radius: 50%;
+  filter: blur(70px); opacity: .45; -webkit-mask-image: radial-gradient(closest-side, #000 25%, rgb(0 0 0 / .5) 60%, transparent 100%); mask-image: radial-gradient(closest-side, #000 25%, rgb(0 0 0 / .5) 60%, transparent 100%); transition: left 1.2s cubic-bezier(.2,.8,.2,1), top 1.2s cubic-bezier(.2,.8,.2,1), opacity .8s ease;
+  background: conic-gradient(from var(--giro), var(--c-acento), var(--c-detalle), #e8a0b4, var(--c-acento)); }
+.nb-wr-aura::after { width: 40vmax; left: calc(100% - var(--ax)); top: calc(100% - var(--ay)); opacity: .3; }
+.nb-wr-aura.quieta::before { opacity: .25; }
+/* --- 3. Línea del tiempo que se llena al bajar --- */
+.itinerario.linea-viva { --llenado: 0; position: relative; }
+.itinerario.linea-viva::after { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--color-acento); transform-origin: top; transform: scaleY(var(--llenado)); box-shadow: 0 0 10px var(--color-acento); }
+.itinerario.linea-viva li { transition: opacity .6s ease, transform .6s ease; }
+.itinerario.linea-viva li:not(.pasado) { opacity: .45; transform: translateX(6px); }
+.itinerario.linea-viva li::before { transition: transform .5s ease, box-shadow .5s ease; z-index: 1; }
+.itinerario.linea-viva li.pasado::before { transform: scale(1.35); box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 0 14px var(--color-acento); }
+
+/* ---------- Luz del Wrapped con el dedo (solo pantallas táctiles, v2) ----------
+   Sin botón ni instrucción: la luz sigue al dedo y el scroll no se bloquea. */
+@media (hover: none) {
+  .nb-wrapped-sec .nb-wrapped { z-index: 3; }
+  /* mientras el dedo toca, la luz responde más rápido y se ve más intensa */
+  .nb-wr-jugando .nb-wr-aura::before { opacity: .8; transition-duration: .25s; }
+}
+
+/* Tamaños de los momentos 01/02/03 por pantalla (Pao, 17-dic: "se ve muy grande").
+   Compu: tarjetas medianas a la derecha. Tablet: más angostas. Celular: compactas,
+   una línea por momento, debajo del arco. */
+.nb-escena-datos { width: min(23rem, 36vw); gap: .8rem; }
+.nb-escena-datos li { padding: .8rem 1rem; column-gap: .85rem; grid-template-columns: 2.9rem 1fr auto; }
+.nb-escena-icono { width: 2.9rem; height: 2.9rem; } .nb-escena-icono svg { width: 1.6rem; height: 1.6rem; }
+.nb-escena-datos strong { font-size: clamp(1.35rem, .9rem + 1vw, 1.9rem); }
+.nb-escena-datos span { font-size: .85rem; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nb-escena-datos { right: 4vw; width: min(20rem, 40vw); gap: .6rem; }
+  .nb-escena-datos li { padding: .7rem .85rem; }
+  .nb-escena-datos span { display: none; }
+}
+@media (max-width: 760px) {
+  .nb-escena-tel { width: min(10.5rem, 46vw); }
+  .nb-escena-datos { width: min(88vw, 21rem); gap: .4rem; bottom: max(4svh, 4.6rem); }
+  .nb-escena-datos li { grid-template-columns: 2rem 1fr auto; grid-template-rows: auto; padding: .45rem .75rem; border-radius: .9rem; column-gap: .6rem; }
+  .nb-escena-icono { grid-row: 1; width: 2rem; height: 2rem; } .nb-escena-icono svg { width: 1.15rem; height: 1.15rem; }
+  .nb-escena-datos strong { font-size: 1.25rem; grid-row: 1; }
+  .nb-escena-datos b { display: none; }
+  .nb-escena-hora { grid-column: 3; grid-row: 1; font-size: .6rem; padding: .2rem .55rem .2rem .35rem; }
+  .nb-escena-hora svg { width: .85rem; height: .85rem; }
+}

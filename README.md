@@ -1,12 +1,23 @@
-# Invitaciones web · Paquete Esencial
+# Invitaciones web
 
 Prototipo de invitaciones digitales para eventos, diseñadas y programadas por mí con **HTML, CSS y JavaScript**, sin frameworks y con apoyo de herramientas de IA.
 
 La idea es que una invitación se sienta como un detalle especial y no como una página web cualquiera: animaciones suaves, música, cuenta regresiva y una forma fácil de confirmar asistencia desde el celular.
 
-> Este repositorio es una muestra de mi trabajo con algunos demos del paquete Esencial. Los nombres, fechas y fotos son de ejemplo.
+> Este repositorio es una muestra de mi trabajo con algunos demos de los paquetes Esencial y Deluxe. Los nombres, fechas y fotos son de ejemplo.
 
 ## Demos
+
+### Paquete Deluxe
+
+| Demo | Qué tiene de especial |
+|---|---|
+| [Boda Anillos de Oro](https://pao-parra.github.io/invitaciones_web_portafolio/demos/paquete-deluxe-boda-anillos/) | Anillos dibujados con código que se entrelazan al abrir, fondo con efecto parallax y resumen musical estilo "Wrapped". |
+| [XV Brillo Rosa](https://pao-parra.github.io/invitaciones_web_portafolio/demos/paquete-deluxe-xv-brillo/) | Monograma "XV" en oro rosa que se arma al abrir, escena tipo iPhone al bajar y línea del tiempo de la fiesta. |
+
+Además: itinerario, galería deslizable, código de vestimenta, sugerencias de canciones y confirmación con pase QR.
+
+### Paquete Esencial
 
 | Demo | Qué tiene de especial |
 |---|---|
@@ -24,6 +35,8 @@ Los demos están pensados primero para celular, que es donde la mayoría de los 
 - **Confirmación de asistencia (RSVP)** de tres formas: por WhatsApp con el mensaje ya escrito, guardando las respuestas en Google Sheets, o ambas.
 - **Pases personalizados:** desde el mismo enlace la invitación saluda al invitado por su nombre y le dice cuántos lugares tiene.
 - **Ubicación** con acceso directo a Google Maps.
+- **Pase con código QR** (Deluxe): al confirmar, el invitado puede elegir avisar por WhatsApp o desbloquear un pase con QR para la entrada.
+- **Resumen musical estilo "Wrapped"** (Deluxe) y sugerencias de canciones de los invitados.
 - **Personalización rápida:** colores y tipografías en variables CSS, para adaptar cada diseño sin tocar la lógica.
 
 ## Tecnologías

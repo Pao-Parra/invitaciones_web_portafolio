@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- =====================================================================
+     NUBPY · Paquete DELUXE · Invitación web "Anillos" (boda)
+     Diseño original de Pao (demo de boda Deluxe), convertido en plantilla.
+     Qué trae:
+       1. Portada con anillos dibujados en código que se entrelazan
+       2. Foto de fondo fija que se mueve despacio al bajar
+       3. Cuenta regresiva, padres y padrinos, ceremonia y celebración
+       4. Itinerario, galería deslizable, vestimenta y mesa de regalos
+       5. Resumen musical estilo "Wrapped" con canción original Nubpy
+     5b. Escena tipo iPhone al bajar y línea del tiempo (css/js premium)
+       6. Hospedaje y confirmación con pases (WhatsApp y Google Sheets)
+     Archivos: css/estilos.css (colores en :root), css/confirmacion.css,
+     css/wrapped.css, js/principal.js, js/nubpy-rsvp.js + js/qrcode.js (confirmación Deluxe con pase QR), js/wrapped.js
+     Música: assets/audio/cancion.mp3 ("Dos anillos", composición
+     original Nubpy, sin derechos de terceros).
+     ===================================================================== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fernando &amp; Amai · Nos casamos</title>
+  <meta name="description" content="Invitación a la boda de Fernando y Amai, 13 de noviembre de 2027.">
+  <meta name="theme-color" content="#1c140d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/confirmacion.css">
+  <link rel="stylesheet" href="css/nubpy-pase.css">
+  <link rel="stylesheet" href="css/playlist.css">
+  <link rel="stylesheet" href="css/wrapped.css">
+  <link rel="stylesheet" href="css/premium.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       FONDO FIJO: la foto principal se queda detrás de TODA la invitación
+       y se mueve despacito al hacer scroll. Cambia la foto en:
+       assets/imagenes/fondo-principal.jpg
+       ============================================================ -->
+  <div class="fondo-fijo" aria-hidden="true">
+    <img src="assets/imagenes/fondo-principal.jpg" alt="">
+  </div>
+
+  <!-- 1. PORTADA ANIMADA CON ANILLOS -->
+  <header class="portada" id="portada">
+
+    <!-- Lo que se ve al abrir (centrado). Se desvanece cuando empieza la animación -->
+    <div class="portada-inicio" aria-hidden="true">
+      <p class="portada-etiqueta">Nos casamos</p>
+      <p class="portada-inicio-nombres">Fernando &amp; Amai</p>
+      <p class="portada-etiqueta">13 · 11 · 2027</p>
+    </div>
+
+    <!-- Lo que queda al final: texto a la izquierda, anillos a la derecha -->
+    <div class="portada-final">
+      <div class="portada-texto">
+        <p class="portada-etiqueta">Nos casamos</p>
+        <h1 class="portada-nombres">Fernando <span>&amp;</span> Amai</h1>
+        <p class="portada-frase">El amor es lo más hermoso de la vida. Te invitamos a compartir con nosotros el comienzo de nuestro camino juntos.</p>
+        <a class="boton" href="#cuenta">Ver invitación</a>
+      </div>
+
+      <!-- ANILLOS: dibujados con código (SVG). Cambia su color en el CSS (busca "COLOR DE LOS ANILLOS") -->
+      <div class="anillos-caja">
+      <svg class="anillos" viewBox="0 0 420 300" role="img" aria-label="Dos anillos de boda entrelazados">
+        <defs>
+          <!-- Brillo metálico: 5 tonos que cambian con las variables --oro-1 ... --oro-5 -->
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" class="o2"/><stop offset=".22" class="o4"/><stop offset=".42" class="o2"/>
+            <stop offset=".6" class="o1"/><stop offset=".78" class="o3"/><stop offset="1" class="o5"/>
+          </linearGradient>
+          <!-- Parte de adentro del anillo (más oscura) -->
+          <linearGradient id="metalDentro" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" class="o1"/><stop offset=".5" class="o5"/><stop offset="1" class="o1"/>
+          </linearGradient>
+          <!-- Zona donde el anillo izquierdo pasa POR ENCIMA del derecho (el "entrelazado") -->
+          <clipPath id="cruce"><rect x="175" y="175" width="80" height="110"/></clipPath>
+          <filter id="sombraAnillos" x="-20%" y="-20%" width="140%" height="160%">
+            <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity=".45"/>
+          </filter>
+        </defs>
+      
+        <g filter="url(#sombraAnillos)">
+          <!-- ANILLO IZQUIERDO -->
+          <g class="anillo anillo-1">
+            <ellipse cx="150" cy="168" rx="108" ry="92" fill="none" stroke="url(#metalDentro)" stroke-width="22"/>
+            <ellipse cx="150" cy="158" rx="108" ry="92" fill="none" stroke="url(#metal)" stroke-width="24"/>
+            <ellipse cx="150" cy="152" rx="104" ry="87" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/>
+          </g>
+          <!-- ANILLO DERECHO -->
+          <g class="anillo anillo-2">
+            <ellipse cx="268" cy="148" rx="108" ry="92" fill="none" stroke="url(#metalDentro)" stroke-width="22"/>
+            <ellipse cx="268" cy="138" rx="108" ry="92" fill="none" stroke="url(#metal)" stroke-width="24"/>
+            <ellipse cx="268" cy="132" rx="104" ry="87" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/>
+          </g>
+          <!-- Pedacito del anillo izquierdo redibujado ENCIMA, para que se vean entrelazados -->
+          <g class="anillo-cruce" clip-path="url(#cruce)">
+            <ellipse cx="150" cy="168" rx="108" ry="92" fill="none" stroke="url(#metalDentro)" stroke-width="22"/>
+            <ellipse cx="150" cy="158" rx="108" ry="92" fill="none" stroke="url(#metal)" stroke-width="24"/>
+            <ellipse cx="150" cy="152" rx="104" ry="87" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/>
+          </g>
+        </g>
+      </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ESCENA TIPO IPHONE (Deluxe): se queda fija y se anima SOLO al bajar.
+         El texto gigante cruza, el teléfono se acerca y aparecen los datos.
+         Efectos en css/premium.css y js/premium.js -->
+    <section class="nb-escena" data-escena aria-label="Nos casamos">
+      <div class="nb-escena-fija">
+        <p class="nb-escena-gigante" aria-hidden="true">Nos casamos</p>
+        <div class="nb-escena-tel"><div class="nb-escena-pantalla"><img src="assets/imagenes/fondo-principal.jpg" alt="" loading="lazy"><p class="nb-escena-nombre">Fernando &amp; Amai</p></div></div>
+        <ol class="nb-escena-datos">
+          <li style="--k:0"><i class="nb-escena-icono"><svg class="nb-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="28" r="10"/><circle cx="30" cy="28" r="10"/><path d="M15 14l3-5 3 5"/></svg></i><b>01</b><strong>Ceremonia</strong><span>Donde todo empieza</span><em class="nb-escena-hora"><svg class="nb-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>17:00</em></li>
+          <li style="--k:1"><i class="nb-escena-icono"><svg class="nb-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6h10l-1 11a4 4 0 0 1-8 0z"/><path d="M20 21v15M15 36h10"/><path d="M27 10h9l-1 11a4 4 0 0 1-8 0"/><path d="M31.5 25v13M27 38h9"/></svg></i><b>02</b><strong>Celebración</strong><span>Brindemos juntos</span><em class="nb-escena-hora"><svg class="nb-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>19:00</em></li>
+          <li style="--k:2"><i class="nb-escena-icono"><svg class="nb-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 36V10l20-4v26"/><circle cx="14" cy="36" r="4"/><circle cx="34" cy="32" r="4"/></svg></i><b>03</b><strong>Primer baile</strong><span>Nuestra primera canción</span><em class="nb-escena-hora"><svg class="nb-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>21:30</em></li>
+        </ol>
+      </div>
+    </section>
+    <!-- 2. CUENTA REGRESIVA -->
+    <section class="seccion" id="cuenta">
+      <div class="panel revelar">
+        <h2 class="titulo">Faltan</h2>
+        <!-- data-fecha: AÑO-MES-DÍA y hora (24 h) del evento -->
+        <div class="cuenta" data-fecha="2027-11-13T17:00:00">
+          <div><span id="dias">00</span><small>días</small></div>
+          <div><span id="horas">00</span><small>horas</small></div>
+          <div><span id="minutos">00</span><small>min</small></div>
+          <div><span id="segundos">00</span><small>seg</small></div>
+        </div>
+        <p class="fecha-texto">Sábado 13 de noviembre de 2027</p>
+      </div>
+    </section>
+
+    <!-- 3. PADRES Y PADRINOS -->
+    <section class="seccion">
+      <div class="panel revelar">
+        <p class="dedicatoria">Con la bendición de Dios y de nuestros padres</p>
+        <div class="dos-columnas">
+          <div>
+            <h3 class="subtitulo">Padres de la novia</h3>
+            <p>Laura Méndez Ortiz</p>
+            <p>Roberto Salinas Cruz</p>
+          </div>
+          <div>
+            <h3 class="subtitulo">Padres del novio</h3>
+            <p>Patricia Torres Gil</p>
+            <p>Jorge Ramírez Luna</p>
+          </div>
+        </div>
+        <div class="padrinos">
+          <h3 class="subtitulo">Nuestros padrinos</h3>
+          <p>Gabriela Ortiz &amp; Fernando Méndez</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CEREMONIA Y CELEBRACIÓN (dos columnas con línea en medio) -->
+    <section class="seccion">
+      <div class="panel panel-ancho revelar">
+        <h2 class="titulo">Ceremonia y celebración</h2>
+        <div class="dos-columnas con-linea">
+          <div class="evento">
+            <h3 class="subtitulo">Ceremonia</h3>
+            <p class="evento-hora">5:00 p. m.</p>
+            <p class="evento-lugar">Parroquia de San Juan</p>
+            <p class="evento-direccion">Calle y número, Colonia, Ciudad</p>
+            <a class="enlace" href="URL_DE_GOOGLE_MAPS_CEREMONIA" target="_blank" rel="noopener">Ver ubicación</a>
+          </div>
+          <div class="evento">
+            <h3 class="subtitulo">Celebración</h3>
+            <p class="evento-hora">7:00 p. m.</p>
+            <p class="evento-lugar">Hacienda Los Laureles</p>
+            <p class="evento-direccion">Calle y número, Colonia, Ciudad</p>
+            <a class="enlace" href="URL_DE_GOOGLE_MAPS" target="_blank" rel="noopener">Ver ubicación</a>
+          </div>
+        </div>
+
+        <div class="mapa">
+          <!-- Google Maps → Compartir → Insertar un mapa → copia solo lo que va en src="..." -->
+          <iframe src="URL_DEL_MAPA_EMBEBIDO" loading="lazy" allowfullscreen title="Mapa de la celebración"></iframe>
+        </div>
+
+        <!-- Agendar: cambia los data-* con los datos del evento -->
+        <div class="botones calendario"
+             data-titulo="Boda de Fernando y Amai"
+             data-inicio="2027-11-13T17:00:00"
+             data-fin="2027-11-14T02:00:00"
+             data-lugar="Hacienda Los Laureles, Calle y número, Ciudad">
+          <a class="boton" href="URL_DE_GOOGLE_MAPS" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="boton boton-borde" data-calendario="google" target="_blank" rel="noopener">Agendar en Google Calendar</a>
+          <button class="boton boton-borde" type="button" data-calendario="ics">Agendar en iPhone / Outlook</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ITINERARIO (cada <li> es un momento de la noche) -->
+    <section class="seccion">
+      <div class="panel panel-ancho revelar">
+        <h2 class="titulo">Itinerario</h2>
+        <ol class="itinerario linea-viva">
+          <li><time>17:00</time><h3>Ceremonia</h3></li>
+          <li><time>19:00</time><h3>Recepción</h3></li>
+          <li><time>20:30</time><h3>Cena</h3></li>
+          <li><time>21:30</time><h3>Primer baile</h3></li>
+          <li><time>22:00</time><h3>Fiesta</h3></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. GALERÍA (se desliza sola; también con el dedo o el mouse) -->
+    <section class="seccion seccion-galeria">
+      <h2 class="titulo revelar">Nuestros momentos</h2>
+      <div class="galeria revelar" id="galeria" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
+        <figure><img src="assets/imagenes/foto-1.jpg" alt="Fernando y Amai" loading="lazy"></figure>
+        <figure><img src="assets/imagenes/foto-2.jpg" alt="Fernando y Amai" loading="lazy"></figure>
+        <figure><img src="assets/imagenes/foto-3.jpg" alt="Fernando y Amai" loading="lazy"></figure>
+      </div>
+      <div class="galeria-puntos" id="galeriaPuntos" aria-hidden="true"></div>
+    </section>
+
+    <!-- 6b. RESUMEN MUSICAL estilo "Wrapped" (Deluxe)
+         Historias que pasan solas. Cambia los textos aquí; los números
+         de data-contar suben solos desde 0. Colores en css/wrapped.css -->
+    <section class="seccion nb-wrapped-sec">
+      <h2 class="titulo revelar">Nuestra canción</h2>
+      <div class="nb-wr-aura" aria-hidden="true"></div>
+      <div class="nb-wrapped revelar" data-wrapped aria-roledescription="historias">
+        <div class="nb-wr-fondo" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="nb-wr-barras" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="nb-wr-slide activo" data-i="0">
+          <p class="nb-wr-chico">Nuestra historia en canciones</p>
+          <h3 class="nb-wr-grande">Fernando &amp; Amai</h3>
+          <p class="nb-wr-chico">Toca para ver →</p>
+        </div>
+        <div class="nb-wr-slide" data-i="1">
+          <p class="nb-wr-chico">La canción de la noche</p>
+          <div class="nb-wr-disco" aria-hidden="true"><span>F&amp;A</span></div>
+          <h3 class="nb-wr-cancion">Dos anillos</h3>
+          <p class="nb-wr-artista">Original Nubpy</p>
+          <div class="nb-wr-avance"><i></i></div>
+          <button class="nb-wr-play" type="button" aria-label="Poner o pausar la canción"><svg class="play" viewBox="0 0 12 12"><path d="M3 1.5l7.5 4.5L3 10.5z"/></svg><svg class="pausa" viewBox="0 0 12 12"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg></button>
+        </div>
+        <div class="nb-wr-slide" data-i="2">
+          <p class="nb-wr-chico">En números</p>
+          <div class="nb-wr-datos">
+            <div class="nb-wr-dato"><b data-contar="7">0</b><span>años juntos</span></div>
+            <div class="nb-wr-dato"><b data-contar="2">0</b><span>anillos y un sí</span></div>
+            <div class="nb-wr-dato"><b data-contar="180">0</b><span>invitados con quienes celebrar</span></div>
+          </div>
+        </div>
+        <div class="nb-wr-slide" data-i="3">
+          <h3 class="nb-wr-grande nb-wr-final">Y tú eres parte de esta canción</h3>
+          <a class="nb-wr-boton" href="#confirmar">Confirma tu asistencia</a>
+        </div>
+        <button class="nb-wr-toque ant" type="button" aria-label="Historia anterior"></button>
+        <button class="nb-wr-toque sig" type="button" aria-label="Siguiente historia"></button>
+      </div>
+    </section>
+
+    <!-- 7. VESTIMENTA Y MESA DE REGALOS -->
+    <section class="seccion">
+      <div class="tarjetas revelar">
+        <div class="panel">
+          <span class="icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13a4 4 0 1 1 6 3.5c-1.3.7-2 1.6-2 3V22"/><path d="M24 22 6.5 34.2A1.9 1.9 0 0 0 7.6 37.6h32.8a1.9 1.9 0 0 0 1.1-3.4L24 22z"/></svg></span>
+          <h2 class="titulo">Vestimenta</h2>
+          <p class="etiqueta">Formal</p>
+          <p>Te sugerimos tonos cálidos. Con cariño, reservamos el color blanco para la novia.</p>
+          <ul class="paleta" aria-label="Colores sugeridos">
+            <li style="--c:#7a4e2d"><span>Terracota</span></li>
+            <li style="--c:#c9a26b"><span>Dorado</span></li>
+            <li style="--c:#5b6b46"><span>Olivo</span></li>
+            <li style="--c:#2f2a26"><span>Carbón</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="18" width="32" height="8" rx="1"/><path d="M11 26v14h26V26"/><path d="M24 18v22"/><path d="M24 18c-3-6-10-7-10-2.2 0 2.2 3 2.2 10 2.2zM24 18c3-6 10-7 10-2.2 0 2.2-3 2.2-10 2.2z"/></svg></span>
+          <h2 class="titulo">Mesa de regalos</h2>
+          <p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros:</p>
+          <div class="regalo">
+            <p class="etiqueta">Liverpool</p>
+            <p>Número de evento: <strong>51234567</strong></p>
+            <div class="botones">
+              <button class="boton boton-borde boton-chico" type="button" data-copiar="51234567">Copiar número</button>
+              <a class="boton boton-borde boton-chico" href="URL_DE_LA_MESA_DE_REGALOS" target="_blank" rel="noopener">Ver mesa</a>
+            </div>
+          </div>
+          <div class="regalo">
+            <p class="etiqueta">Lluvia de sobres</p>
+            <p>El día del evento habrá un buzón para tus sobres.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HOSPEDAJE (para invitados que vienen de fuera) -->
+    <section class="seccion">
+      <div class="panel panel-ancho revelar">
+        <span class="icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V12M6 28h36v8M42 28v-4a6 6 0 0 0-6-6H22v10"/><circle cx="14" cy="22" r="4"/></svg></span>
+        <h2 class="titulo">Hospedaje</h2>
+        <p>Si vienes de fuera, estos hoteles están cerca del lugar:</p>
+        <div class="dos-columnas con-linea">
+          <div>
+            <h3 class="subtitulo">Hotel Uno</h3>
+            <p>A 10 minutos de la hacienda</p>
+            <p class="evento-direccion">Menciona "Boda Fernando y Amai" para tarifa especial</p>
+            <a class="enlace" href="URL_DEL_HOTEL_1" target="_blank" rel="noopener">Ver hotel</a>
+          </div>
+          <div>
+            <h3 class="subtitulo">Hotel Dos</h3>
+            <p>A 15 minutos de la hacienda</p>
+            <p class="evento-direccion">Desayuno incluido</p>
+            <a class="enlace" href="URL_DEL_HOTEL_2" target="_blank" rel="noopener">Ver hotel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8b. PLAYLIST: los invitados sugieren canciones (js/playlist.js).
+         Configura data-hoja (Google Sheets) o data-whatsapp; quita data-demo="si" en la real. -->
+    <section class="seccion" id="playlist">
+      <div class="panel revelar">
+        <h2 class="titulo">Nuestra playlist</h2>
+        <p>¿Qué canción no puede faltar en la pista? Agrégala y la ponemos en la fiesta.</p>
+        <form id="nbPlaylist" class="rsvp" data-hoja="" data-whatsapp="" data-evento-id="boda-fernando-amai" data-demo="si"
+              data-ejemplos='[{&quot;cancion&quot;: &quot;Perfect&quot;, &quot;artista&quot;: &quot;Ed Sheeran&quot;, &quot;nombre&quot;: &quot;Sofía&quot;}, {&quot;cancion&quot;: &quot;La Bachata&quot;, &quot;artista&quot;: &quot;Manuel Turizo&quot;, &quot;nombre&quot;: &quot;Primo Luis&quot;}, {&quot;cancion&quot;: &quot;Vivir mi vida&quot;, &quot;artista&quot;: &quot;Marc Anthony&quot;, &quot;nombre&quot;: &quot;&quot;}]'>
+          <label class="rsvp-campo"><span>Canción</span><input type="text" name="cancion" required maxlength="60" placeholder="Ej. La Bachata"></label>
+          <label class="rsvp-campo"><span>Artista</span><input type="text" name="artista" maxlength="60" placeholder="Ej. Manuel Turizo"></label>
+          <label class="rsvp-campo"><span>Tu nombre (opcional)</span><input type="text" name="nombre" maxlength="40"></label>
+          <button class="boton" type="submit">Agregar a la playlist</button>
+        </form>
+        <div class="nb-playlist" id="nbCanciones" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 9. CONFIRMACIÓN
+         DELUXE: aquí sí usa data-hoja (Google Sheets) y los pases personalizados.
+         Configura: data-whatsapp, data-hoja y data-evento -->
+    <section class="seccion" id="confirmar">
+      <div class="panel revelar">
+        <h2 class="titulo">Confirma tu asistencia</h2>
+        <p>Por favor confirma antes del 1 de noviembre.</p>
+        <p id="nbAvisoPase" class="rsvp-pase" hidden></p>
+
+        <!-- data-modo: whatsapp | hoja | ambas | qr | elegir (ver comentario al inicio de js/nubpy-rsvp.js).
+             Quita data-demo="si" cuando la invitación sea real. -->
+        <form id="nbRsvp" class="rsvp" data-modo="elegir" data-whatsapp="" data-hoja=""
+              data-evento="la boda de Fernando y Amai" data-evento-id="boda-fernando-amai" data-desbloqueo="mantener" data-demo="si">
+          <label class="rsvp-campo">
+            <span>Nombre completo</span>
+            <input type="text" name="nombre" required autocomplete="name">
+          </label>
+
+          <fieldset class="rsvp-opciones">
+            <legend>¿Nos acompañas?</legend>
+            <div class="rsvp-opciones-botones">
+              <label><input type="radio" name="asistencia" value="si" checked><span>Sí, ahí estaré</span></label>
+              <label><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+            </div>
+          </fieldset>
+
+          <label class="rsvp-campo" id="nbGrupoPersonas">
+            <span>¿Cuántas personas asistirán?</span>
+            <select name="personas" data-max="6"></select>
+          </label>
+          <fieldset class="rsvp-opciones" id="nbGrupoVia">
+            <legend>¿Cómo quieres confirmar?</legend>
+            <div class="rsvp-opciones-botones">
+              <label><input type="radio" name="via" value="qr" checked><span>Pase QR</span></label>
+              <label><input type="radio" name="via" value="whatsapp"><span>WhatsApp</span></label>
+            </div>
+          </fieldset>
+
+          <label class="rsvp-campo">
+            <span>Mensaje para los novios (opcional)</span>
+            <textarea name="mensaje" rows="3"></textarea>
+          </label>
+
+          <button class="boton" type="submit">Enviar confirmación</button>
+        </form>
+
+        <div id="nbGracias" class="rsvp-gracias" tabindex="-1" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie-nombres">Fernando &amp; Amai</p>
+    <p>Invitación hecha con Nubpy</p>
+  </footer>
+
+  <!-- MÚSICA: canción original Nubpy "Dos anillos" (assets/audio/cancion.mp3). Para cambiarla, reemplaza ese archivo. -->
+  <audio id="audioFondo" loop preload="none" src="assets/audio/cancion.mp3"></audio>
+  <button id="botonMusica" class="boton-musica" type="button" aria-label="Reproducir música"><span class="barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="texto">Música</span></button>
+
+  <script src="js/principal.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/nubpy-rsvp.js"></script>
+  <script src="js/playlist.js"></script>
+  <script src="js/wrapped.js"></script>
+  <script src="js/premium.js"></script>
+</body>
+</html>

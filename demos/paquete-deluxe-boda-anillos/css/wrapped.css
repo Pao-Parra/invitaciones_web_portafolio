@@ -1,0 +1,79 @@
+/* =====================================================================
+   NUBPY · Plantilla Deluxe "Anillos" · RESUMEN MUSICAL estilo "Wrapped"
+   Copia independiente del motor Nubpy (plantillas/_motor/nubpy-motor.css)
+   para que funcione con los estilos propios de esta invitación.
+   Colores y letras: cámbialos SOLO en el bloque de abajo (.nb-wrapped-sec).
+   ===================================================================== */
+.nb-wrapped-sec {
+  --c-oscuro: #1c140d;      /* café muy oscuro (fondo de la tarjeta) */
+  --c-acento: #d9b46a;      /* dorado (mancha 1 y disco) */
+  --c-detalle: #c98a76;     /* oro rosa (mancha 2) */
+  --f-titulo: 'Playfair Display', Georgia, serif;
+  --f-texto: 'Montserrat', 'Segoe UI', sans-serif;
+  --f-nombres: 'Playfair Display', Georgia, serif;
+  gap: 1.4rem;
+}
+@keyframes nb-girar { to { transform: rotate(360deg); } }
+/* =====================================================================
+   RESUMEN MUSICAL estilo "Wrapped" (solo Deluxe)
+   En palabras: una tarjeta vertical tipo historia de Instagram, con fondo
+   de manchas de color que se mueven, letra grandota y barritas arriba que
+   se llenan. Los colores salen de la paleta (--c-acento, --c-detalle).
+   ===================================================================== */
+
+.nb-wrapped { position: relative; width: min(23rem, 90vw); aspect-ratio: 9 / 15; margin: 0 auto; border-radius: 1.8rem; overflow: hidden;
+  isolation: isolate; color: #fff; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .7); text-align: left; -webkit-user-select: none; user-select: none; }
+.nb-wr-fondo { position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--c-oscuro) 80%, #000); overflow: hidden; }
+.nb-wr-fondo span { position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; filter: blur(30px); opacity: .9; mix-blend-mode: screen; animation: nb-wr-mancha 12s ease-in-out infinite alternate; }
+.nb-wr-fondo span:nth-child(1) { background: var(--c-acento); left: -25%; top: -15%; }
+.nb-wr-fondo span:nth-child(2) { background: var(--c-detalle); right: -30%; top: 30%; animation-delay: -4s; animation-duration: 14s; }
+.nb-wr-fondo span:nth-child(3) { background: color-mix(in srgb, var(--c-acento) 50%, #ff4fa0); left: 0; bottom: -35%; animation-delay: -8s; animation-duration: 16s; }
+@keyframes nb-wr-mancha { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18%, 12%) scale(1.15); } 100% { transform: translate(-10%, 22%) scale(.9); } }
+/* Cada historia cambia un poco el fondo para que se sienta distinta */
+.nb-wrapped[data-actual="1"] .nb-wr-fondo span { animation-duration: 7s; }
+.nb-wrapped[data-actual="2"] .nb-wr-fondo { filter: hue-rotate(35deg); }
+.nb-wrapped[data-actual="3"] .nb-wr-fondo { filter: hue-rotate(-30deg) saturate(1.2); }
+.nb-wr-fondo { transition: filter 1.2s ease; }
+.nb-wr-barras { position: absolute; left: 1rem; right: 1rem; top: .9rem; display: flex; gap: .3rem; z-index: 3; }
+.nb-wr-barras i { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .3); overflow: hidden; }
+.nb-wr-barras b { display: block; height: 100%; width: 0; background: #fff; }
+.nb-wr-barras i.hecha b { width: 100%; }
+.nb-wr-barras i.corre b { animation: nb-wr-llenar var(--wr-dura, 5s) linear forwards; }
+.nb-wrapped.pausa .nb-wr-barras i.corre b { animation-play-state: paused; }
+@keyframes nb-wr-llenar { to { width: 100%; } }
+.nb-wr-slide { position: absolute; inset: 0; padding: 3.2rem 1.6rem 2rem; display: flex; flex-direction: column; justify-content: center; gap: .8rem;
+  opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+.nb-wr-slide.activo { opacity: 1; visibility: visible; }
+.nb-wr-slide > * { transform: translateY(26px); opacity: 0; transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s ease; }
+.nb-wr-slide.activo > * { transform: none; opacity: 1; }
+.nb-wr-slide.activo > *:nth-child(2) { transition-delay: .12s; } .nb-wr-slide.activo > *:nth-child(3) { transition-delay: .24s; }
+.nb-wr-slide.activo > *:nth-child(4) { transition-delay: .36s; } .nb-wr-slide.activo > *:nth-child(5) { transition-delay: .48s; } .nb-wr-slide.activo > *:nth-child(6) { transition-delay: .6s; }
+.nb-wr-chico { font-family: var(--f-texto); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; opacity: .9; margin: 0; }
+.nb-wr-grande { font-family: var(--f-titulo); font-size: clamp(2.2rem, 9vw, 3.2rem); line-height: 1; margin: 0; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.nb-wr-final { font-size: clamp(1.9rem, 8vw, 2.7rem); }
+.nb-wr-disco { width: 62%; aspect-ratio: 1; border-radius: 50%; align-self: center; display: grid; place-items: center; margin: .4rem 0;
+  background: radial-gradient(circle, #111 0 13%, transparent 13.5%), repeating-radial-gradient(circle, #1b1b1b 0 2px, #262626 2px 4px);
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / .8), inset 0 0 0 6px rgb(255 255 255 / .05); animation: nb-girar 6s linear infinite; animation-play-state: paused; position: relative; }
+.nb-wr-disco::before { content: ""; position: absolute; inset: 31%; border-radius: 50%; background: linear-gradient(135deg, var(--c-acento), var(--c-detalle)); }
+.nb-wr-disco span { position: relative; font-family: var(--f-nombres); font-size: 2.4rem; color: #fff; }
+.nb-wrapped.sonando .nb-wr-disco { animation-play-state: running; }
+.nb-wr-cancion { font-family: var(--f-titulo); font-size: 1.6rem; margin: 0; line-height: 1.1; }
+.nb-wr-artista { margin: 0; opacity: .8; font-size: .95rem; }
+.nb-wr-avance { height: 4px; border-radius: 4px; background: rgb(255 255 255 / .25); overflow: hidden; }
+.nb-wr-avance i { display: block; height: 100%; width: var(--avance, 0%); background: #fff; transition: width .3s linear; }
+.nb-wr-play { position: relative; z-index: 4; align-self: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 0; background: #fff; color: var(--c-oscuro); display: grid; place-items: center; cursor: pointer; }
+.nb-wr-play svg { width: 1.2rem; fill: currentColor; } .nb-wr-play .pausa, .nb-wrapped.sonando .nb-wr-play .play { display: none; } .nb-wrapped.sonando .nb-wr-play .pausa { display: block; }
+.nb-wr-datos { display: grid; gap: 1.1rem; }
+.nb-wr-dato b { display: block; font-family: var(--f-titulo); font-size: clamp(2.6rem, 12vw, 3.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.nb-wr-dato span { font-size: .95rem; opacity: .9; }
+.nb-wr-boton { position: relative; z-index: 4; align-self: flex-start; background: #fff; color: var(--c-oscuro); padding: .8rem 1.3rem; border-radius: 99px; text-decoration: none; font-weight: 700; font-size: .9rem; }
+.nb-wr-toque { position: absolute; top: 0; bottom: 0; z-index: 2; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nb-wr-toque.ant { left: 0; width: 30%; } .nb-wr-toque.sig { right: 0; width: 70%; }
+@media (prefers-reduced-motion: reduce) { .nb-wr-fondo span, .nb-wr-disco { animation: none; } }
+
+
+/* Ajustes de esta plantilla: el fondo se queda en tonos dorado/oro rosa
+   (el motor gira el color más fuerte, aquí se ve verde) */
+.nb-wrapped[data-actual="2"] .nb-wr-fondo { filter: hue-rotate(-14deg) saturate(1.1); }
+.nb-wrapped[data-actual="3"] .nb-wr-fondo { filter: hue-rotate(12deg) brightness(1.05); }
+.nb-wr-disco span { font-size: 1.5rem; letter-spacing: -.02em; }

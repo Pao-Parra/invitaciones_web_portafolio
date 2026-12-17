@@ -1,0 +1,14 @@
+/* Playlist de invitados (plantillas hechas a mano). Copia de la sección 11 de nubpy-motor.css */
+.nb-playlist { display: grid; gap: .6rem; margin-top: 2rem; text-align: left; }
+.nb-cancion { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .9rem; align-items: center; padding: .7rem .9rem; border-radius: 1rem; background: color-mix(in srgb, var(--c-superficie) 75%, transparent); }
+.nb-cancion { background: rgb(255 255 255 / .07); }
+.nb-cancion small { display: block; opacity: .65; font-size: .82em; }
+.nb-vinilo { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: radial-gradient(circle, var(--c-acento) 0 18%, #111 19% 22%, #222 23% 40%, #111 41% 43%, #2a2a2a 44% 100%); }
+.nb-cancion.nuevo .nb-vinilo { animation: nb-girar 1.6s linear 3; }
+.nb-cancion.nuevo { animation: nb-aparecer .8s ease both; }
+@keyframes nb-girar { to { transform: rotate(360deg); } }
+.nb-cancion a { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--color-acento); font-weight: 600; } /* se lee sobre el panel oscuro */
+
+@keyframes nb-aparecer { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes nb-girar { to { transform: rotate(360deg); } }
+.nb-cancion { color: var(--color-texto); }
