@@ -1,6 +1,6 @@
 # Invitaciones web · Paquete Esencial
 
-Prototipo de invitaciones digitales para eventos, diseñadas y programadas por mí desde cero con **HTML, CSS y JavaScript**, sin frameworks.
+Prototipo de invitaciones digitales para eventos, diseñadas y programadas por mí con **HTML, CSS y JavaScript**, sin frameworks y con apoyo de herramientas de IA.
 
 La idea es que una invitación se sienta como un detalle especial y no como una página web cualquiera: animaciones suaves, música, cuenta regresiva y una forma fácil de confirmar asistencia desde el celular.
 
