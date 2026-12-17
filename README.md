@@ -58,6 +58,10 @@ herramientas/   Catálogo de tipografías y generador de pases personalizados
 - A separar estilos, contenido y lógica para que una plantilla se pueda reutilizar.
 - A conectar una página estática con Google Sheets sin necesidad de un servidor.
 
+## Sobre Nubpy
+
+Al final de cada invitación aparece "Hecha con Nubpy". **Nubpy es mi marca propia**: el nombre con el que planeo ofrecer invitaciones web como freelance, para que el producto tenga su propia identidad. Todo el diseño y el desarrollo que ves aquí es mío.
+
 ## Autora
 
 **Paola Parra** · [LinkedIn](https://www.linkedin.com/in/paola-parra-canche-ba5851324) · [GitHub](https://github.com/Pao-Parra)
