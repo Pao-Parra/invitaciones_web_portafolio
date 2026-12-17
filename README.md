@@ -1,6 +1,6 @@
 # Invitaciones web
 
-Prototipo de invitaciones digitales para eventos, diseñadas y programadas por mí con **HTML, CSS y JavaScript**, sin frameworks y con apoyo de herramientas de IA.
+Prototipo de invitaciones digitales para eventos hechas con **HTML, CSS y JavaScript**. Es un proyecto con el que he estado experimentando: yo pongo la idea, el diseño y las pruebas, y uso herramientas de IA para programarlas, revisando y ajustando el resultado.
 
 La idea es que una invitación se sienta como un detalle especial y no como una página web cualquiera: animaciones suaves, música, cuenta regresiva y una forma fácil de confirmar asistencia desde el celular.
 
@@ -54,6 +54,7 @@ herramientas/   Catálogo de tipografías y generador de pases personalizados
 
 ## Lo que aprendí
 
+- A usar la IA como herramienta de trabajo: darle instrucciones claras, revisar lo que genera y corregirlo hasta que funcione como lo diseñé.
 - A diseñar pensando en la persona que va a usar la página, no solo en que se vea bonita.
 - A separar estilos, contenido y lógica para que una plantilla se pueda reutilizar.
 - A conectar una página estática con Google Sheets sin necesidad de un servidor.
