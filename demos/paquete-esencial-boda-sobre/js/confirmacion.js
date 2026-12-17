@@ -128,9 +128,16 @@
     };
     const linkWhats = armarLinkWhats(datos);
 
-    // Si no hay hoja ni WhatsApp configurados, avisamos al que hizo la invitación.
+    // Modo demostración: sin hoja ni WhatsApp, solo mostramos el agradecimiento (no se envía nada).
     if (!urlHoja && !linkWhats) {
-      mostrarError('Falta configurar data-whatsapp o data-hoja en el formulario.');
+      guardarYMostrar(datos, '');
+      if (cajaGracias) {
+        const nota = document.createElement('p');
+        nota.className = 'rsvp-nota-demo';
+        nota.textContent = 'Esto es un demo: tu respuesta no se envía a nadie.';
+        nota.style.cssText = 'font-size:0.85em;opacity:0.7;margin-top:0.5em;';
+        cajaGracias.insertBefore(nota, cajaGracias.children[2] || null);
+      }
       return;
     }
 
